@@ -1,2 +1,2 @@
-# richybrasil24-collab.github.io
-Official website of RichyBrasil Studios — Android applications, digital solutions and mobile games.
+# richreystudios-collab.github.io
+Official website of Richrey Studios — Android applications, digital solutions and mobile games.
