@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="Logooficialweb.png">
 <meta name="description" content="Rich Rey Studios Independiente crea aplicaciones Android, soluciones digitales y juegos móviles.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://counterapi.com; connect-src 'self' https://counterapi.com https://*.counterapi.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://api.counterapi.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
 <title>Rich Rey Studios Independiente — Ideas digitales para la vida diaria</title>
 <style>
 :root{color-scheme:light;--navy:#10264a;--blue:#2563eb;--cyan:#53c7e8;--ink:#182b45;--muted:#66758b;--bg:#f3f7fc;--line:#e2eaf4}
@@ -29,7 +29,24 @@ main{max-width:1100px;margin:-35px auto 0;padding:0 22px 70px}.panel{background:
 <div class="project project-row"><div class="symbol project-logo">RA</div><div class="project-info"><h3>Rich Free Aventura</h3><p>Una experiencia de aventura móvil que estamos creando con identidad y estilo propios.</p><span class="status">En desarrollo</span></div></div>
 </div>
 <section class="identity" aria-label="Identidad de la organización"><h2 class="section-title">Quiénes somos y hacia dónde vamos</h2><p class="intro">La base que guía cada producto de Rich Rey Studios Independiente.</p><div class="identity-grid"><div class="identity-card" id="objetivos"><h3>Objetivos</h3><p>Crear aplicaciones, herramientas y experiencias digitales útiles, accesibles y confiables; convertir ideas en productos que resuelvan necesidades reales y mejorarlos continuamente.</p></div><div class="identity-card" id="mision"><h3>Misión</h3><p>Desarrollar tecnología práctica y cercana a las personas, con diseños claros, funcionamiento cuidado y soluciones que faciliten tareas de la vida diaria.</p></div><div class="identity-card" id="vision"><h3>Visión</h3><p>Consolidarnos como un estudio independiente reconocido por crear productos digitales originales, útiles y disponibles para personas de distintos lugares e idiomas.</p></div></div></section><div class="about" id="nosotros"><div><h2>Sobre Rich Rey Studios Independiente</h2><p>Somos un estudio independiente enfocado en crear productos digitales útiles y experiencias móviles. Cada proyecto se desarrolla con atención a la facilidad de uso, la claridad y la mejora continua.</p></div></div>
-</section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px" key="visitas-generales"></div></div><script src="https://counterapi.com/c.js?ns=richybrasil24-collab.github.io" async></script><p>© 2026 Rich Rey Studios Independiente</p><p><a href="privacy.html">Política de privacidad del sitio</a></p></footer>
+</section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px"><span id="total-visits" aria-live="polite">Cargando...</span></div></div>
+<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function(){
+  const output = document.getElementById('total-visits');
+  try {
+    if (typeof Counter === 'undefined') throw new Error('No se pudo cargar la biblioteca del contador');
+    const counter = new Counter({ workspace: 'rich-rey-studios', timeout: 10000 });
+    const result = await counter.up('visitas-totales');
+    const total = result && result.data && Number(result.data.up_count);
+    if (!Number.isFinite(total)) throw new Error('La respuesta del contador no contiene el total esperado');
+    output.textContent = total.toLocaleString('es');
+  } catch (error) {
+    console.error('Error del contador de visitas:', error);
+    output.textContent = 'No disponible';
+  }
+});
+</script><p>© 2026 Rich Rey Studios Independiente</p><p><a href="privacy.html">Política de privacidad del sitio</a></p></footer>
 <script>
 const menuToggle=document.getElementById('menuToggle');
 const mainMenu=document.getElementById('mainMenu');
