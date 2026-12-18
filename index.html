@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', async function(){
     if (typeof Counter === 'undefined') throw new Error('No se pudo cargar la biblioteca del contador');
     const counter = new Counter({ workspace: 'rich-rey-studios', timeout: 10000 });
     const result = await counter.up('visitas-totales');
-    const total = result && result.data && Number(result.data.up_count);
-    if (!Number.isFinite(total)) throw new Error('La respuesta del contador no contiene el total esperado');
+    const total = Number(result && result.value);
+    if (!Number.isFinite(total)) throw new Error('La respuesta del contador no contiene un valor numérico');
     output.textContent = total.toLocaleString('es');
   } catch (error) {
     console.error('Error del contador de visitas:', error);
