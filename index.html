@@ -51,9 +51,15 @@ document.addEventListener('DOMContentLoaded', async function(){
       const response = await fetch(counterBase + counterPath, {
         method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store'
       });
-      if (!response.ok) throw new Error('Contador HTTP ' + response.status);
-      const data = await response.json();
-      showDownloadCount(data.value);
+      // Abacus devuelve 404 cuando la clave aún no se ha creado.
+      // Eso significa cero, no un fallo: el primer clic real la creará con /hit.
+      if (response.status === 404) {
+        showDownloadCount(0);
+      } else {
+        if (!response.ok) throw new Error('Contador HTTP ' + response.status);
+        const data = await response.json();
+        showDownloadCount(data.value);
+      }
     } catch (error) {
       console.error('No se pudo leer el contador de descargas desde la página:', error);
       downloadCount.textContent = 'No disponible';
