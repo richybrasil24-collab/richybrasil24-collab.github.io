@@ -1003,26 +1003,45 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenuOpen(
 </script>
 
 <script id="projects-carousel-autoplay">
-/* Avance automático hacia la izquierda; se detiene mientras la persona interactúa. */
+/* Carrusel infinito: la primera tarjeta clonada permite enlazar el final con el inicio sin salto visible. */
 (function(){
   const rail=document.querySelector('.projects');
   if(!rail)return;
+  const first=rail.querySelector(':scope > .project');
+  if(!first)return;
+  const clone=first.cloneNode(true);
+  clone.setAttribute('aria-hidden','true');
+  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  clone.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
+    el.setAttribute('tabindex','-1');
+    el.setAttribute('aria-hidden','true');
+  });
+  rail.appendChild(clone);
+
   let timer=null;
   let resumeTimer=null;
   const delay=3800;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clonePosition(){
+    const style=getComputedStyle(rail);
+    return clone.getBoundingClientRect().left-rail.getBoundingClientRect().left+
+      rail.scrollLeft-(parseFloat(style.paddingLeft)||0);
+  }
   function step(){
     const cards=rail.querySelectorAll(':scope > .project');
     if(!cards.length)return;
     const gap=parseFloat(getComputedStyle(rail).gap)||0;
     const distance=cards[0].getBoundingClientRect().width+gap;
-    const end=rail.scrollWidth-rail.clientWidth;
-    if(end<=3)return;
-    if(rail.scrollLeft>=end-8){
-      rail.scrollTo({left:0,behavior:'smooth'});
-    }else{
-      rail.scrollBy({left:distance,behavior:'smooth'});
+    const target=clonePosition();
+    if(rail.scrollLeft>=target-8){
+      rail.scrollTo({left:0,behavior:'auto'});
     }
+    rail.scrollBy({left:distance,behavior:'smooth'});
+    window.setTimeout(()=>{
+      if(rail.scrollLeft>=clonePosition()-8){
+        rail.scrollTo({left:0,behavior:'auto'});
+      }
+    },850);
   }
   function stop(){
     if(timer){clearInterval(timer);timer=null;}
@@ -1035,9 +1054,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenuOpen(
   }
   function pauseAndResume(){
     stop();
-    if(!document.hidden&&!reducedMotion){
-      resumeTimer=setTimeout(start,6500);
-    }
+    if(!document.hidden&&!reducedMotion)resumeTimer=setTimeout(start,6500);
   }
   rail.addEventListener('mouseenter',stop);
   rail.addEventListener('mouseleave',start);
