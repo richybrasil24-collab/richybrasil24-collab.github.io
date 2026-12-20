@@ -954,10 +954,26 @@ document.addEventListener('DOMContentLoaded', async function(){
 <script>
 const menuToggle=document.getElementById('menuToggle');
 const mainMenu=document.getElementById('mainMenu');
-menuToggle.addEventListener('click',()=>{const open=mainMenu.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')});
-mainMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}));
-document.addEventListener('click',event=>{if(!event.target.closest('.menu-wrap')){mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}});
+let menuCloseTimer;
+function setMenuOpen(open){
+  clearTimeout(menuCloseTimer);
+  if(open){
+    mainMenu.classList.remove('closing');
+    mainMenu.classList.add('open');
+  }else if(mainMenu.classList.contains('open')){
+    mainMenu.classList.remove('open');
+    mainMenu.classList.add('closing');
+    menuCloseTimer=setTimeout(()=>mainMenu.classList.remove('closing'),230);
+  }else{
+    mainMenu.classList.remove('closing');
+  }
+  menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+}
+menuToggle.addEventListener('click',()=>setMenuOpen(!mainMenu.classList.contains('open')));
+mainMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenuOpen(false)));
+document.addEventListener('click',event=>{if(!event.target.closest('.menu-wrap'))setMenuOpen(false)});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenuOpen(false)});
 </script>
 
 <script>
@@ -1042,9 +1058,14 @@ header{position:relative!important;z-index:10000!important}
   .cover nav .menu-panel.open{top:66px!important;right:14px!important}
 }
 .cover nav .menu-panel.open{animation:menu-float-in .22s ease-out both}
+.cover nav .menu-panel.closing{display:block!important;animation:menu-float-out .22s ease-in both}
 @keyframes menu-float-in{
   from{opacity:0;transform:translateY(15px) scale(.97)}
   to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes menu-float-out{
+  from{opacity:1;transform:translateY(0) scale(1)}
+  to{opacity:0;transform:translateY(15px) scale(.97)}
 }
 .cover nav .menu-panel a{color:#17345a!important}
 .cover nav .menu-panel a:hover,
