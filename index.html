@@ -598,6 +598,73 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
 }
 </style>
 
+
+<style id="responsive-mobile-final">
+/* Adaptación real a distintos anchos de pantalla, especialmente teléfonos Android. */
+html{width:100%;max-width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+header,main,footer{min-width:0;max-width:100%}
+img,svg,video,iframe{max-width:100%}
+.profile-head,.profile-details,.hero,.panel,.projects-carousel,.projects,
+.project,.project-info,.identity,.identity-grid,.about{min-width:0}
+.project-info p,.profile-details p,.hero p{overflow-wrap:anywhere}
+.projects{touch-action:pan-x pan-y}
+@media(min-width:761px) and (max-width:1050px){
+  header{padding-inline:14px}
+  main{padding-inline:14px}
+  .cover,.profile-head,.hero{max-width:100%}
+  .projects>.project,.projects>.project.medical-project,.projects>.project.project-row{
+    flex-basis:42%!important;width:42%!important;max-width:390px!important
+  }
+}
+@media(max-width:760px){
+  header{padding:0 8px 20px!important}
+  .cover{width:100%;height:clamp(205px,58vw,245px)!important}
+  .cover-copy{left:clamp(126px,36vw,150px)!important;right:10px!important;bottom:18px!important}
+  .cover-copy strong{font-size:clamp(1.12rem,5.2vw,1.48rem)!important;line-height:1.12!important}
+  .cover-copy span{font-size:clamp(.7rem,2.9vw,.84rem)!important;line-height:1.35}
+  .cover-kicker{font-size:clamp(.55rem,2.2vw,.66rem)!important;letter-spacing:1px!important}
+  .profile-head{width:100%;padding:0 12px 16px!important;gap:10px!important}
+  .profile-details{flex:1 1 auto;width:0}
+  .profile-details h1{font-size:clamp(.98rem,4vw,1.15rem)!important;overflow-wrap:anywhere}
+  .profile-details p{font-size:clamp(.72rem,2.8vw,.82rem)!important}
+  .hero{width:100%;padding-inline:5px!important}
+  .hero h1{font-size:clamp(1.45rem,6vw,1.8rem)!important}
+  main{width:100%;padding:0 9px 48px!important}
+  .panel{width:100%;padding:clamp(14px,4vw,20px)!important}
+  .projects{width:100%!important}
+  .projects>.project,.projects>.project.medical-project,.projects>.project.project-row{
+    flex:0 0 min(82vw,340px)!important;
+    width:min(82vw,340px)!important;
+    max-width:340px!important
+  }
+  .project .medical-logo,.project.medical-project .medical-logo,.project.project-row .symbol{
+    width:100%!important;max-width:100%!important
+  }
+  .mjc-actions{grid-template-columns:minmax(0,1fr)!important}
+  .mjc-actions a,.mjc-play{width:100%;min-width:0;white-space:normal;text-align:center}
+  .identity-grid,.about{grid-template-columns:minmax(0,1fr)!important}
+  footer{padding-inline:12px}
+}
+@media(max-width:390px){
+  .cover nav{right:8px!important;top:4px!important}
+  .menu-toggle{width:40px!important;height:40px!important}
+  .menu-toggle span{width:17px!important}
+  .cover-copy{left:124px!important;right:8px!important;bottom:15px!important}
+  .cover-copy strong{font-size:1.08rem!important}
+  .profile-logo{width:72px!important;height:72px!important;flex-basis:72px!important;margin-top:-27px!important}
+  .profile-head{padding-inline:9px!important}
+  .project .medical-logo,.project.medical-project .medical-logo,.project.project-row .symbol{
+    flex-basis:132px!important;height:132px!important;min-height:132px!important;max-height:132px!important
+  }
+  .projects{padding-left:30px!important;padding-right:30px!important}
+  .project-carousel-controls button{width:30px!important;height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .projects{scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
