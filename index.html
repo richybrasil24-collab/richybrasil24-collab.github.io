@@ -1005,3 +1005,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.cl
 @media(max-width:760px){.cover nav{top:12px!important}}
 @media(max-width:390px){.cover nav{top:12px!important}}
 </style>
+
+<style id="menu-in-front-of-logo">
+.cover nav{z-index:30!important}
+.cover nav .menu-wrap{position:relative;z-index:31!important}
+.cover nav .menu-toggle{position:relative;z-index:32!important}
+.cover nav .menu-panel{z-index:40!important}
+</style>
