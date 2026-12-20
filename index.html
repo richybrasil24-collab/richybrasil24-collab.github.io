@@ -1016,12 +1016,31 @@ html{font-size:90%}
 </style>
 
 <style id="menu-in-front-of-logo">
-/* El menú queda en una capa superior; el logo conserva su animación debajo. */
-.cover{isolation:isolate}
+/* El encabezado completo se eleva sobre el bloque blanco siguiente. */
+.cover{position:relative!important;z-index:100!important;isolation:isolate}
+.profile-head{position:relative!important;z-index:1!important}
 .cover .hanging-logo{z-index:0!important}
 .cover nav{position:absolute!important;z-index:99999!important}
 .cover nav .menu-wrap{position:relative!important;z-index:100000!important}
 .cover nav .menu-toggle{position:relative!important;z-index:100001!important}
+/* Panel flotante tipo cristal, separado visualmente del encabezado. */
 .cover nav .menu-panel,
-.cover nav .menu-panel.open{position:absolute!important;z-index:100002!important;isolation:isolate}
+.cover nav .menu-panel.open{
+  position:absolute!important;z-index:100002!important;isolation:isolate;
+  top:58px!important;right:0!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(231,242,255,.94))!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 18px 42px rgba(5,24,54,.32),0 4px 12px rgba(14,55,102,.14)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+  backdrop-filter:blur(18px) saturate(155%)!important;
+  transform:translateY(7px);
+}
+.cover nav .menu-panel.open{animation:menu-float-in .22s ease-out both}
+@keyframes menu-float-in{
+  from{opacity:0;transform:translateY(15px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.cover nav .menu-panel a{color:#17345a!important}
+.cover nav .menu-panel a:hover,
+.cover nav .menu-panel a:focus-visible{background:rgba(37,99,235,.11)!important}
 </style>
