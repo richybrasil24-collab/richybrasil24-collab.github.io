@@ -510,6 +510,35 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
 
 </style>
 
+<style id="hanging-logo-frame-adjustment">
+/* Logo colgante: cuerdas algo más largas y marco gris sencillo con imagen centrada. */
+.hanging-logo{height:208px!important}
+.hanging-logo .wire{height:72px!important}
+.hanging-logo .hanging-plaque{
+  top:71px!important;
+  background:#d4d7dc!important;
+  border:2px solid #858b94!important;
+  outline:none!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.2)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  display:grid!important;
+  place-items:center!important;
+}
+.hanging-logo .hanging-plaque img{
+  width:86%!important;
+  height:86%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  margin:auto!important;
+}
+@media(max-width:760px){
+  .hanging-logo{height:132px!important}
+  .hanging-logo .wire{height:42px!important}
+  .hanging-logo .hanging-plaque{top:41px!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
