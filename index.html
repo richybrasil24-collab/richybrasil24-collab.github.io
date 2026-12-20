@@ -704,12 +704,79 @@ img,svg,video,canvas,iframe{
   html,body{overflow-x:hidden!important}
 }
 </style>
+
+<style id="robot-logo-placement">
+/* Una mano robótica baja, acomoda el emblema, lo suelta y se retira. */
+.hanging-logo .wire{display:none!important}
+.hanging-logo{
+  animation:robot-logo-settle 3.65s cubic-bezier(.2,.7,.2,1) .18s both!important;
+}
+.robot-placement-hand{
+  position:absolute;z-index:9;top:-115px;left:clamp(13px,4vw,52px);
+  width:142px;height:220px;overflow:visible;
+  filter:drop-shadow(0 8px 8px rgba(8,28,54,.28));
+  pointer-events:none;
+  animation:robot-hand-place 3.8s cubic-bezier(.22,.72,.22,1) both;
+}
+@keyframes robot-hand-place{
+  0%{transform:translateY(-220px);opacity:0}
+  12%{opacity:1}
+  52%{transform:translateY(92px);opacity:1}
+  64%{transform:translateY(92px);opacity:1}
+  78%{transform:translateY(-15px);opacity:1}
+  100%{transform:translateY(-250px);opacity:0}
+}
+@keyframes robot-logo-settle{
+  0%,42%{transform:translateY(-175px) rotate(0)}
+  55%{transform:translateY(0) rotate(3deg)}
+  66%{transform:translateY(-11px) rotate(-3.5deg)}
+  77%{transform:translateY(0) rotate(2.4deg)}
+  88%{transform:translateY(-4px) rotate(-1.2deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+@media(max-width:760px){
+  .robot-placement-hand{
+    top:-76px;left:13px;width:92px;height:148px;
+    animation-name:robot-hand-place-mobile;
+  }
+  @keyframes robot-hand-place-mobile{
+    0%{transform:translateY(-150px);opacity:0}
+    12%{opacity:1}
+    52%{transform:translateY(56px);opacity:1}
+    64%{transform:translateY(56px);opacity:1}
+    78%{transform:translateY(-8px);opacity:1}
+    100%{transform:translateY(-175px);opacity:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .robot-placement-hand{display:none!important}
+  .hanging-logo{animation:none!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
 <span class="wire wire-left" aria-hidden="true"></span><span class="wire wire-right" aria-hidden="true"></span>
 <div class="hanging-plaque"><img src="Logooficialweb.png" alt="RichApps"></div>
-</div><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
+</div>
+<svg class="robot-placement-hand" viewBox="0 0 160 240" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="robotSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9fdff"/><stop offset=".32" stop-color="#9fb4cc"/><stop offset=".58" stop-color="#e8f3ff"/><stop offset="1" stop-color="#607995"/></linearGradient>
+    <linearGradient id="robotBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63c5ff"/><stop offset="1" stop-color="#1764ad"/></linearGradient>
+  </defs>
+  <path d="M65 -8 H95 V94 Q95 108 80 108 Q65 108 65 94Z" fill="url(#robotSteel)" stroke="#536d8b" stroke-width="2"/>
+  <path d="M71 12 H89 M71 20 H89 M71 28 H89" stroke="#fafdff" stroke-width="2" opacity=".9"/>
+  <rect x="61" y="82" width="38" height="20" rx="8" fill="url(#robotBlue)" stroke="#345b83" stroke-width="2"/>
+  <path d="M48 101 Q47 91 58 87 L101 87 Q113 91 112 104 L108 132 Q106 143 96 143 H62 Q51 141 50 131Z" fill="url(#robotSteel)" stroke="#536d8b" stroke-width="2.5"/>
+  <path d="M58 107 Q43 103 36 114 L25 133 Q21 143 31 149 Q41 153 47 143 L61 127" fill="url(#robotSteel)" stroke="#536d8b" stroke-width="2.5"/>
+  <path d="M104 108 Q119 101 126 112 L137 130 Q142 140 132 147 Q122 152 116 141 L103 126" fill="url(#robotSteel)" stroke="#536d8b" stroke-width="2.5"/>
+  <path d="M62 137 L59 166 Q58 178 68 180 Q79 181 80 169 L82 143" fill="url(#robotSteel)" stroke="#536d8b" stroke-width="2.5"/>
+  <path d="M82 142 L83 171 Q84 183 95 181 Q105 179 102 167 L99 137" fill="url(#robotSteel)" stroke="#536d8b" stroke-width="2.5"/>
+  <path d="M55 112 L43 132 M109 111 L122 132 M69 151 L68 166 M91 151 L94 168" stroke="#fff" stroke-width="2" opacity=".9"/>
+  <circle cx="80" cy="96" r="5" fill="#bdeaff" stroke="#246da8" stroke-width="2"/>
+  <path d="M65 188 Q80 198 96 188" fill="none" stroke="#58baff" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
 <main><section class="panel" id="proyectos"><h2 class="section-title">Nuestros proyectos</h2><p class="intro">Conoce las soluciones que estamos construyendo en Rich Rey Studios Independiente.</p>
 <div class="projects-carousel">
 <div class="projects">
