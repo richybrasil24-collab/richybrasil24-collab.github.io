@@ -1016,24 +1016,30 @@ html{font-size:90%}
 </style>
 
 <style id="menu-in-front-of-logo">
-/* El encabezado completo se eleva sobre el bloque blanco siguiente. */
-.cover{position:relative!important;z-index:100!important;isolation:isolate}
+/* El encabezado y el menú quedan por encima de todo el contenido de la página. */
+header{position:relative!important;z-index:10000!important}
+.cover{position:relative!important;z-index:10001!important;isolation:isolate;overflow:visible!important}
 .profile-head{position:relative!important;z-index:1!important}
 .cover .hanging-logo{z-index:0!important}
-.cover nav{position:absolute!important;z-index:99999!important}
-.cover nav .menu-wrap{position:relative!important;z-index:100000!important}
-.cover nav .menu-toggle{position:relative!important;z-index:100001!important}
-/* Panel flotante tipo cristal, separado visualmente del encabezado. */
+.cover nav{position:absolute!important;z-index:2147483000!important}
+.cover nav .menu-wrap{position:relative!important;z-index:2147483001!important}
+.cover nav .menu-toggle{position:relative!important;z-index:2147483002!important}
+/* El panel sale del encabezado y flota fijo sobre todas las secciones. */
 .cover nav .menu-panel,
 .cover nav .menu-panel.open{
-  position:absolute!important;z-index:100002!important;isolation:isolate;
-  top:58px!important;right:0!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(231,242,255,.94))!important;
-  border:1px solid rgba(255,255,255,.95)!important;
-  box-shadow:0 18px 42px rgba(5,24,54,.32),0 4px 12px rgba(14,55,102,.14)!important;
+  position:fixed!important;z-index:2147483647!important;isolation:isolate;
+  top:76px!important;right:max(16px,calc((100vw - 1180px)/2 + 24px))!important;
+  width:min(225px,calc(100vw - 32px))!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(231,242,255,.96))!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 22px 52px rgba(5,24,54,.38),0 5px 16px rgba(14,55,102,.2)!important;
   -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
   backdrop-filter:blur(18px) saturate(155%)!important;
   transform:translateY(7px);
+}
+@media(max-width:760px){
+  .cover nav .menu-panel,
+  .cover nav .menu-panel.open{top:66px!important;right:14px!important}
 }
 .cover nav .menu-panel.open{animation:menu-float-in .22s ease-out both}
 @keyframes menu-float-in{
