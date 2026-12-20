@@ -1007,8 +1007,12 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.cl
 </style>
 
 <style id="menu-in-front-of-logo">
-.cover nav{z-index:30!important}
-.cover nav .menu-wrap{position:relative;z-index:31!important}
-.cover nav .menu-toggle{position:relative;z-index:32!important}
-.cover nav .menu-panel{z-index:40!important}
+/* El menú queda en una capa superior; el logo conserva su animación debajo. */
+.cover{isolation:isolate}
+.cover .hanging-logo{z-index:0!important}
+.cover nav{position:absolute!important;z-index:99999!important}
+.cover nav .menu-wrap{position:relative!important;z-index:100000!important}
+.cover nav .menu-toggle{position:relative!important;z-index:100001!important}
+.cover nav .menu-panel,
+.cover nav .menu-panel.open{position:absolute!important;z-index:100002!important;isolation:isolate}
 </style>
