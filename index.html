@@ -825,6 +825,41 @@ img,svg,video,canvas,iframe{
   }
 }
 </style>
+<style id="restore-hanging-cords">
+/* Logo colgante: dos guayas lisas visibles y caída con rebotes. */
+.robot-placement-hand{display:none!important}
+.hanging-logo{
+  animation:richapps-logo-drop 4.2s cubic-bezier(.18,.72,.22,1) both!important;
+  transform-origin:50% 0!important;
+}
+.hanging-logo .wire{
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  top:0!important;
+  width:2px!important;
+  height:calc(100% - 40px - 154px)!important;
+  border:0!important;
+  border-radius:0!important;
+  background:linear-gradient(90deg,rgba(55,69,86,.82),rgba(250,252,255,1),rgba(91,108,129,.82))!important;
+  box-shadow:0 0 2px rgba(255,255,255,.9),0 0 2px rgba(20,40,65,.5)!important;
+}
+.hanging-logo .wire:before{display:none!important}
+.hanging-logo .wire-left{left:32px!important}
+.hanging-logo .wire-right{right:32px!important}
+.hanging-logo .hanging-plaque{z-index:2!important}
+@media(max-width:760px){
+  .hanging-logo .wire{
+    height:calc(100% - 32px - 108px)!important;
+    width:2px!important;
+  }
+  .hanging-logo .wire-left{left:21px!important}
+  .hanging-logo .wire-right{right:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hanging-logo{animation:none!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
@@ -951,28 +986,3 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.cl
 })();
 </script>
 </body></html>
-
-<style id="restore-hanging-cords">
-/* Volvemos a las dos cuerdas sencillas del logo; sin brazo ni resortes. */
-.robot-placement-hand{display:none!important}
-.hanging-logo .wire{
-  display:block!important;
-  position:absolute!important;top:0!important;
-  width:2px!important;height:calc(100% - 40px - 154px)!important;
-  border:0!important;border-radius:0!important;
-  background:linear-gradient(90deg,rgba(55,69,86,.72),rgba(245,249,255,.95),rgba(91,108,129,.72))!important;
-  box-shadow:0 0 2px rgba(255,255,255,.75)!important;
-}
-.hanging-logo .wire:before{display:none!important}
-.hanging-logo .wire-left{left:32px!important}
-.hanging-logo .wire-right{right:32px!important}
-.hanging-logo{animation:none!important;transform:none!important}
-@media(max-width:760px){
-  .hanging-logo .wire{
-    height:calc(100% - 32px - 108px)!important;
-    width:2px!important;
-  }
-  .hanging-logo .wire-left{left:21px!important}
-  .hanging-logo .wire-right{right:21px!important}
-}
-</style>
