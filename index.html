@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="Logooficialweb.png">
 <meta name="description" content="Rich Rey Studios Independiente crea aplicaciones Android, soluciones digitales y juegos móviles.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://counterapi.com; connect-src 'self' https://api.github.com https://api.counterapi.dev https://counterapi.com https://abacus.jasoncameron.dev; img-src 'self' data: https://counterapi.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://counterapi.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://counterapi.com; connect-src 'self' https://api.github.com https://api.counterapi.dev https://counterapi.com https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
 <title>Rich Rey Studios Independiente — Ideas digitales para la vida diaria</title>
 <style>
 :root{color-scheme:light;--navy:#10264a;--blue:#2563eb;--cyan:#53c7e8;--ink:#182b45;--muted:#66758b;--bg:#f3f7fc;--line:#e2eaf4}
@@ -113,16 +113,208 @@ footer a{color:#8ee8ff}
 }
 @media(prefers-reduced-motion:reduce){.project{transition:none}.project:hover{transform:none}}
 
+
+/* RichApps square mirror-glass refresh — visual layer only; PHP, HTML and scripts stay intact. */
+:root{
+  --glass-line:rgba(255,255,255,.72);
+  --glass-edge:rgba(112,157,211,.42);
+  --glass-shadow:0 12px 30px rgba(22,57,101,.13),inset 0 1px 0 rgba(255,255,255,.88);
+}
+*,*::before,*::after{border-radius:0!important}
+body{
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.72),rgba(225,237,252,.78)),
+    radial-gradient(circle at 12% 12%,#d8edff,transparent 36%),
+    #eaf1fa;
+}
+.cover{
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 42px rgba(8,35,76,.24),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.cover:before,.cover:after{border-radius:0!important;transform:rotate(28deg)}
+.menu-toggle{
+  border:1px solid rgba(255,255,255,.7);
+  background:rgba(235,247,255,.16);
+  box-shadow:0 7px 18px rgba(4,23,53,.2),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.menu-panel,.profile-head,.panel,.project,.identity-card,.about>div{
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(231,241,253,.58));
+  border:1px solid var(--glass-line);
+  outline:1px solid rgba(115,157,207,.16);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+}
+.profile-logo{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 9px 22px rgba(20,55,96,.18),inset 0 1px 0 #fff;
+}
+.profile-logo img,.project-logo img,.medical-logo img{object-fit:contain}
+.profile-tag,.status{
+  border:1px solid rgba(255,255,255,.88);
+  background:rgba(220,237,255,.62);
+  box-shadow:0 4px 12px rgba(30,76,132,.08),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.project,.project.project-row,.project.medical-project{
+  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(224,238,255,.62));
+  border:1px solid rgba(255,255,255,.9);
+  outline:1px solid rgba(103,151,207,.2);
+  box-shadow:0 9px 24px rgba(23,61,108,.12),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.project:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(23,61,108,.16),inset 0 1px 0 #fff;
+}
+.project .medical-logo,.project.medical-project .medical-logo,.project.project-row .symbol{
+  background:linear-gradient(145deg,rgba(239,247,255,.88),rgba(208,227,250,.7));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 5px 14px rgba(35,77,129,.1);
+}
+.mjc-actions a,.mjc-play{
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 5px 13px rgba(24,65,119,.13),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.mjc-download{
+  background:linear-gradient(135deg,#2679ec,#104eae);
+  border-color:rgba(255,255,255,.55);
+}
+.mjc-download-count{
+  background:rgba(229,241,255,.72);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff,0 5px 13px rgba(28,70,122,.08);
+}
+.identity-card,.about>div{
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(221,235,252,.64));
+}
+footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
+.mjc-spinner{border-radius:0!important}
+@media(max-width:760px){
+  .project:hover{transform:none}
+  .panel{padding:18px}
+  .project,.project.project-row,.project.medical-project{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){.project{transition:none}}
+
+
+/* Regla final: ninguna esquina redondeada en ningún elemento, también en móvil. */
+*,*::before,*::after{
+  border-radius:0 !important;
+}
+
+/* Logo suspendido: caída, rebote y balanceo al cargar. Solo presentación visual. */
+.hanging-logo{
+  position:absolute;z-index:6;top:0;left:clamp(20px,4vw,52px);
+  width:142px;height:190px;display:block;transform-origin:50% 0;
+  animation:richapps-logo-drop 1.95s cubic-bezier(.2,.78,.24,1) both;
+  filter:drop-shadow(0 12px 13px rgba(4,22,48,.24));
+  pointer-events:none;
+}
+.hanging-logo .wire{
+  position:absolute;top:0;width:2px;height:55px;
+  background:linear-gradient(90deg,#71849b,#f8fdff 48%,#61758e);
+  box-shadow:0 0 2px rgba(255,255,255,.8);
+}
+.hanging-logo .wire:before{
+  content:"";position:absolute;top:-2px;left:-3px;width:8px;height:8px;
+  background:linear-gradient(135deg,#f9fdff,#8195ad);
+  border:1px solid #526983;
+}
+.hanging-logo .wire-left{left:30px}
+.hanging-logo .wire-right{right:30px}
+.hanging-logo .hanging-plaque{
+  position:absolute;top:54px;left:0;width:142px;height:124px;
+  display:grid;place-items:center;padding:9px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(208,228,250,.88));
+  border:1px solid rgba(255,255,255,.98);
+  outline:1px solid rgba(76,112,153,.65);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -5px 14px rgba(74,113,158,.13),0 8px 18px rgba(5,25,54,.22);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+}
+.hanging-logo .hanging-plaque img{
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+@keyframes richapps-logo-drop{
+  0%{transform:translateY(-230px) rotate(0deg)}
+  48%{transform:translateY(0) rotate(5deg)}
+  61%{transform:translateY(-13px) rotate(-4deg)}
+  73%{transform:translateY(0) rotate(2.8deg)}
+  84%{transform:translateY(-5px) rotate(-1.7deg)}
+  93%{transform:translateY(0) rotate(.8deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+@media(max-width:760px){
+  .hanging-logo{left:13px;width:92px;height:112px}
+  .hanging-logo .wire{height:31px;width:1.5px}
+  .hanging-logo .wire-left{left:19px}
+  .hanging-logo .wire-right{right:19px}
+  .hanging-logo .hanging-plaque{top:30px;width:92px;height:80px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hanging-logo{animation:none;transform:none}
+}
+
+
+/* Carrusel horizontal de aplicaciones: conserva todas las tarjetas y sus funciones. */
+.projects{
+  display:flex!important;flex-wrap:nowrap!important;gap:18px!important;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#7ea6d8 rgba(215,230,248,.55);
+  padding:5px 3px 17px;
+  -webkit-overflow-scrolling:touch;
+}
+.projects>.project,
+.projects>.project.medical-project,
+.projects>.project.project-row{
+  flex:0 0 calc(50% - 9px)!important;
+  width:calc(50% - 9px)!important;min-width:0;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  grid-column:auto!important;
+}
+.project-carousel-controls{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:8px auto 3px;
+}
+.project-carousel-controls button{
+  width:44px;height:44px;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(218,234,253,.75));
+  color:#174f96;font-size:1.35rem;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 15px rgba(24,65,119,.13),inset 0 1px 0 #fff;
+}
+.project-carousel-controls button:focus-visible{outline:2px solid #1769e0;outline-offset:3px}
+.project-carousel-controls button:disabled{opacity:.35;cursor:not-allowed}
+.project-carousel-hint{font-size:.8rem;color:#63758e;font-weight:700;letter-spacing:.2px}
+@media(max-width:760px){
+  .projects{gap:12px!important;padding-bottom:14px}
+  .projects>.project,.projects>.project.medical-project,.projects>.project.project-row{
+    flex-basis:82%!important;width:82%!important;
+  }
+  .project-carousel-controls{gap:12px}
+  .project-carousel-controls button{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.projects{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
-<header><div class="cover"><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-logo"><img src="Logooficialweb.png" alt="Logotipo oficial de Rich Rey Studios Independiente"></div><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
+<header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
+<span class="wire wire-left" aria-hidden="true"></span><span class="wire wire-right" aria-hidden="true"></span>
+<div class="hanging-plaque"><img src="Logooficialweb.png" alt="RichApps"></div>
+</div><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-logo"><img src="Logooficialweb.png" alt="Logotipo oficial de Rich Rey Studios Independiente"></div><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
 <main><section class="panel" id="proyectos"><h2 class="section-title">Nuestros proyectos</h2><p class="intro">Conoce las soluciones que estamos construyendo en Rich Rey Studios Independiente.</p>
 <div class="projects">
 <div class="project medical-project"><div class="medical-logo"><img src="medical_hora_icon_512.png" alt="Logo de Medical Hora"></div><div class="project-info"><h3>Medical Hora</h3><p>Una herramienta para organizar horarios de medicamentos, tratamientos y recordatorios de cuidado personal.</p><span class="status">En desarrollo</span></div></div>
 <div class="project project-row mjc-project"><div class="symbol project-logo"><img src="Mi%20jolnal%20control.png" alt="Logo de Mi Jornal Control"></div><div class="project-info"><h3>Mi Jornal Control</h3><p>Organiza tus jornadas de trabajo, horarios, horas, pagos y movimientos en un solo lugar. Lleva el control de tu trabajo desde tu teléfono Android.</p><div class="mjc-actions"><a id="mjc-download-button" class="mjc-download" href="https://github.com/richybrasil24-collab/mi-jornal-control/releases/latest/download/Mi-Jornal-Control.apk" target="_blank" rel="noopener">⬇ Descargar APK</a><span class="mjc-play" aria-label="Muy pronto en Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.2 2.4 14.1 12 3.2 21.6c-.3-.3-.5-.8-.5-1.4V3.8c0-.6.2-1.1.5-1.4Z"/><path fill="#4285F4" d="m3.2 2.4 13.1 7.3-2.2 2.3L3.2 2.4Z"/><path fill="#FBBC04" d="m3.2 21.6 13.1-7.3-2.2-2.3-10.9 9.6Z"/><path fill="#EA4335" d="m14.1 12 2.2-2.3 4.1 2.3c.8.5.8 1.5 0 2l-4.1 2.3-2.2-2.3Z"/></svg> Muy pronto en Google Play</span></div><small class="mjc-note">Versión 1.28 · Descarga directa desde nuestra página oficial. Google Play estará disponible próximamente.</small><div class="mjc-download-count" aria-live="polite">Descargas iniciadas desde esta página: <span id="mjc-download-total" class="mjc-loading" role="status" aria-live="polite"><span class="mjc-spinner" aria-hidden="true"></span><span>Consultando descargas oficiales...</span></span></div></div></div>
 <div class="project project-row"><div class="symbol project-logo"><img src="Richmusic%20reproductor.jpg" alt="Logo de RichMusic"></div><div class="project-info"><h3>RichMusic</h3><p>Un reproductor multimedia enfocado en ofrecer una experiencia práctica para disfrutar contenido local.</p><span class="status">En desarrollo</span></div></div>
 <div class="project project-row"><div class="symbol project-logo"><img src="Richfree%20aventura.jpg" alt="Logo de Rich Free Aventura"></div><div class="project-info"><h3>Rich Free Aventura</h3><p>Una experiencia de aventura móvil que estamos creando con identidad y estilo propios.</p><span class="status">En desarrollo</span></div></div>
+</div>
+<div class="project-carousel-controls" aria-label="Controles para explorar aplicaciones">
+<button type="button" id="projectCarouselPrev" aria-label="Ver aplicaciones anteriores">‹</button>
+<span class="project-carousel-hint">Desliza para descubrir más aplicaciones</span>
+<button type="button" id="projectCarouselNext" aria-label="Ver más aplicaciones">›</button>
 </div>
 <section class="identity" aria-label="Identidad de la organización"><h2 class="section-title">Quiénes somos y hacia dónde vamos</h2><p class="intro">La base que guía cada producto de Rich Rey Studios Independiente.</p><div class="identity-grid"><div class="identity-card" id="objetivos"><h3>Objetivos</h3><p>Crear aplicaciones, herramientas y experiencias digitales útiles, accesibles y confiables; convertir ideas en productos que resuelvan necesidades reales y mejorarlos continuamente.</p></div><div class="identity-card" id="mision"><h3>Misión</h3><p>Desarrollar tecnología práctica y cercana a las personas, con diseños claros, funcionamiento cuidado y soluciones que faciliten tareas de la vida diaria.</p></div><div class="identity-card" id="vision"><h3>Visión</h3><p>Consolidarnos como un estudio independiente reconocido por crear productos digitales originales, útiles y disponibles para personas de distintos lugares e idiomas.</p></div></div></section><div class="about" id="nosotros"><div><h2>Sobre Rich Rey Studios Independiente</h2><p>Somos un estudio independiente enfocado en crear productos digitales útiles y experiencias móviles. Cada proyecto se desarrolla con atención a la facilidad de uso, la claridad y la mejora continua.</p></div></div>
 </section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px"><span id="total-visits" aria-live="polite">Cargando...</span></div></div>
@@ -201,4 +393,31 @@ menuToggle.addEventListener('click',()=>{const open=mainMenu.classList.toggle('o
 mainMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}));
 document.addEventListener('click',event=>{if(!event.target.closest('.menu-wrap')){mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}});
-</script></body></html>
+</script>
+
+<script>
+(function(){
+  const rail=document.querySelector('.projects');
+  const prev=document.getElementById('projectCarouselPrev');
+  const next=document.getElementById('projectCarouselNext');
+  if(!rail||!prev||!next)return;
+  function update(){
+    const end=rail.scrollWidth-rail.clientWidth;
+    prev.disabled=rail.scrollLeft<=3;
+    next.disabled=rail.scrollLeft>=end-3;
+  }
+  function move(direction){
+    const card=rail.querySelector('.project');
+    if(!card)return;
+    const gap=parseFloat(getComputedStyle(rail).gap)||0;
+    rail.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:'smooth'});
+  }
+  prev.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  rail.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  if('ResizeObserver' in window)new ResizeObserver(update).observe(rail);
+  update();
+})();
+</script>
+</body></html>
