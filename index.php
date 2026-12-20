@@ -206,6 +206,11 @@ footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
 }
 @media(prefers-reduced-motion:reduce){.project{transition:none}}
 
+
+/* Regla final: ninguna esquina redondeada en ningún elemento, también en móvil. */
+*,*::before,*::after{
+  border-radius:0 !important;
+}
 </style>
 </head>
 <body>
