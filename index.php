@@ -211,10 +211,67 @@ footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
 *,*::before,*::after{
   border-radius:0 !important;
 }
+
+/* Logo suspendido: caída, rebote y balanceo al cargar. Solo presentación visual. */
+.hanging-logo{
+  position:absolute;z-index:6;top:0;left:clamp(20px,4vw,52px);
+  width:142px;height:190px;display:block;transform-origin:50% 0;
+  animation:richapps-logo-drop 1.95s cubic-bezier(.2,.78,.24,1) both;
+  filter:drop-shadow(0 12px 13px rgba(4,22,48,.24));
+  pointer-events:none;
+}
+.hanging-logo .wire{
+  position:absolute;top:0;width:2px;height:55px;
+  background:linear-gradient(90deg,#71849b,#f8fdff 48%,#61758e);
+  box-shadow:0 0 2px rgba(255,255,255,.8);
+}
+.hanging-logo .wire:before{
+  content:"";position:absolute;top:-2px;left:-3px;width:8px;height:8px;
+  background:linear-gradient(135deg,#f9fdff,#8195ad);
+  border:1px solid #526983;
+}
+.hanging-logo .wire-left{left:30px}
+.hanging-logo .wire-right{right:30px}
+.hanging-logo .hanging-plaque{
+  position:absolute;top:54px;left:0;width:142px;height:124px;
+  display:grid;place-items:center;padding:9px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(208,228,250,.88));
+  border:1px solid rgba(255,255,255,.98);
+  outline:1px solid rgba(76,112,153,.65);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -5px 14px rgba(74,113,158,.13),0 8px 18px rgba(5,25,54,.22);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+}
+.hanging-logo .hanging-plaque img{
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+@keyframes richapps-logo-drop{
+  0%{transform:translateY(-230px) rotate(0deg)}
+  48%{transform:translateY(0) rotate(5deg)}
+  61%{transform:translateY(-13px) rotate(-4deg)}
+  73%{transform:translateY(0) rotate(2.8deg)}
+  84%{transform:translateY(-5px) rotate(-1.7deg)}
+  93%{transform:translateY(0) rotate(.8deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+@media(max-width:760px){
+  .hanging-logo{left:13px;width:92px;height:112px}
+  .hanging-logo .wire{height:31px;width:1.5px}
+  .hanging-logo .wire-left{left:19px}
+  .hanging-logo .wire-right{right:19px}
+  .hanging-logo .hanging-plaque{top:30px;width:92px;height:80px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hanging-logo{animation:none;transform:none}
+}
+
 </style>
 </head>
 <body>
-<header><div class="cover"><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-logo"><img src="Logooficialweb.png" alt="Logotipo oficial de Rich Rey Studios Independiente"></div><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
+<header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
+<span class="wire wire-left" aria-hidden="true"></span><span class="wire wire-right" aria-hidden="true"></span>
+<div class="hanging-plaque"><img src="Logooficialweb.png" alt="RichApps"></div>
+</div><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-logo"><img src="Logooficialweb.png" alt="Logotipo oficial de Rich Rey Studios Independiente"></div><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
 <main><section class="panel" id="proyectos"><h2 class="section-title">Nuestros proyectos</h2><p class="intro">Conoce las soluciones que estamos construyendo en Rich Rey Studios Independiente.</p>
 <div class="projects">
 <div class="project medical-project"><div class="medical-logo"><img src="medical_hora_icon_512.png" alt="Logo de Medical Hora"></div><div class="project-info"><h3>Medical Hora</h3><p>Una herramienta para organizar horarios de medicamentos, tratamientos y recordatorios de cuidado personal.</p><span class="status">En desarrollo</span></div></div>
