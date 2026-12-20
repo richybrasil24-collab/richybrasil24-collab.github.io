@@ -986,3 +986,17 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.cl
 })();
 </script>
 </body></html>
+
+<style id="restore-logo-fall-animation">
+/* La caída y los rebotes se mantienen incluso si el dispositivo reduce movimiento. */
+.hanging-logo{
+  animation:richapps-logo-drop 4.2s cubic-bezier(.18,.72,.22,1) both!important;
+  transform-origin:50% 0!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .hanging-logo{
+    animation:richapps-logo-drop 4.2s cubic-bezier(.18,.72,.22,1) both!important;
+    transform-origin:50% 0!important;
+  }
+}
+</style>
