@@ -30,9 +30,10 @@ main{max-width:1100px;margin:-35px auto 0;padding:0 22px 70px}.panel{background:
 </div>
 <section class="identity" aria-label="Identidad de la organización"><h2 class="section-title">Quiénes somos y hacia dónde vamos</h2><p class="intro">La base que guía cada producto de Rich Rey Studios Independiente.</p><div class="identity-grid"><div class="identity-card" id="objetivos"><h3>Objetivos</h3><p>Crear aplicaciones, herramientas y experiencias digitales útiles, accesibles y confiables; convertir ideas en productos que resuelvan necesidades reales y mejorarlos continuamente.</p></div><div class="identity-card" id="mision"><h3>Misión</h3><p>Desarrollar tecnología práctica y cercana a las personas, con diseños claros, funcionamiento cuidado y soluciones que faciliten tareas de la vida diaria.</p></div><div class="identity-card" id="vision"><h3>Visión</h3><p>Consolidarnos como un estudio independiente reconocido por crear productos digitales originales, útiles y disponibles para personas de distintos lugares e idiomas.</p></div></div></section><div class="about" id="nosotros"><div><h2>Sobre Rich Rey Studios Independiente</h2><p>Somos un estudio independiente enfocado en crear productos digitales útiles y experiencias móviles. Cada proyecto se desarrolla con atención a la facilidad de uso, la claridad y la mejora continua.</p></div></div>
 </section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px"><span id="total-visits" aria-live="polite">Cargando...</span></div></div>
+<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js" defer></script>
 <script src="https://counterapi.com/c.js?ns=richrey-studios" async></script>
 <script>
-document.addEventListener('DOMContentLoaded', function(){
+document.addEventListener('DOMContentLoaded', async function(){
   const downloadLink = document.querySelector('.mjc-download');
   if (downloadLink) {
     downloadLink.addEventListener('click', function() {
@@ -41,18 +42,18 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
   const output = document.getElementById('total-visits');
-  const visitScript = document.createElement('script');
-  visitScript.src = 'https://counterapi.com/api/rich-rey-studios/view/visitas-totales?callback=renderTotalVisits';
-  document.head.appendChild(visitScript);
-});
-function renderTotalVisits(result) {
-  const output = document.getElementById('total-visits');
-  if (output && result && typeof result.value === 'number') {
-    output.textContent = result.value.toLocaleString('es');
-  } else if (output) {
+  try {
+    if (typeof Counter === 'undefined') throw new Error('No se pudo cargar la biblioteca del contador');
+    const counter = new Counter({ workspace: 'rich-rey-studios', timeout: 10000 });
+    const result = await counter.up('visitas-totales');
+    const total = Number(result && result.data && result.data.up_count);
+    if (!Number.isFinite(total)) throw new Error('La respuesta del contador no contiene data.up_count');
+    output.textContent = total.toLocaleString('es');
+  } catch (error) {
+    console.error('Error del contador de visitas:', error);
     output.textContent = 'No disponible';
   }
-}
+});
 </script><p>© 2026 Rich Rey Studios Independiente</p><p><a href="privacy.html">Política de privacidad del sitio</a></p></footer>
 <script>
 const menuToggle=document.getElementById('menuToggle');
