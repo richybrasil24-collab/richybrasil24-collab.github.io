@@ -985,6 +985,15 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.cl
   update();
 })();
 </script>
+
+<style id="site-typography-refinement">
+/* Tipografía general un 10 % más compacta, sin reducir los elementos ni el espacio de diseño. */
+html{font-size:90%}
+.cover-copy strong{font-size:clamp(1.62rem,4.05vw,2.88rem)!important}
+.hero h1{font-size:clamp(1.71rem,3.6vw,2.52rem)!important}
+.profile-details h1{font-size:clamp(1.26rem,2.7vw,1.8rem)!important}
+</style>
+
 </body></html>
 
 <style id="restore-logo-fall-animation">
