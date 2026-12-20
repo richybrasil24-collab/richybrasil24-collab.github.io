@@ -122,6 +122,90 @@ footer a{color:#8ee8ff}
 }
 @media(prefers-reduced-motion:reduce){.project{transition:none}.project:hover{transform:none}}
 
+
+/* RichApps square mirror-glass refresh — visual layer only; PHP, HTML and scripts stay intact. */
+:root{
+  --glass-line:rgba(255,255,255,.72);
+  --glass-edge:rgba(112,157,211,.42);
+  --glass-shadow:0 12px 30px rgba(22,57,101,.13),inset 0 1px 0 rgba(255,255,255,.88);
+}
+*,*::before,*::after{border-radius:0!important}
+body{
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.72),rgba(225,237,252,.78)),
+    radial-gradient(circle at 12% 12%,#d8edff,transparent 36%),
+    #eaf1fa;
+}
+.cover{
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 42px rgba(8,35,76,.24),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.cover:before,.cover:after{border-radius:0!important;transform:rotate(28deg)}
+.menu-toggle{
+  border:1px solid rgba(255,255,255,.7);
+  background:rgba(235,247,255,.16);
+  box-shadow:0 7px 18px rgba(4,23,53,.2),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.menu-panel,.profile-head,.panel,.project,.identity-card,.about>div{
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(231,241,253,.58));
+  border:1px solid var(--glass-line);
+  outline:1px solid rgba(115,157,207,.16);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+}
+.profile-logo{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 9px 22px rgba(20,55,96,.18),inset 0 1px 0 #fff;
+}
+.profile-logo img,.project-logo img,.medical-logo img{object-fit:contain}
+.profile-tag,.status{
+  border:1px solid rgba(255,255,255,.88);
+  background:rgba(220,237,255,.62);
+  box-shadow:0 4px 12px rgba(30,76,132,.08),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.project,.project.project-row,.project.medical-project{
+  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(224,238,255,.62));
+  border:1px solid rgba(255,255,255,.9);
+  outline:1px solid rgba(103,151,207,.2);
+  box-shadow:0 9px 24px rgba(23,61,108,.12),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.project:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(23,61,108,.16),inset 0 1px 0 #fff;
+}
+.project .medical-logo,.project.medical-project .medical-logo,.project.project-row .symbol{
+  background:linear-gradient(145deg,rgba(239,247,255,.88),rgba(208,227,250,.7));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 5px 14px rgba(35,77,129,.1);
+}
+.mjc-actions a,.mjc-play{
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 5px 13px rgba(24,65,119,.13),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.mjc-download{
+  background:linear-gradient(135deg,#2679ec,#104eae);
+  border-color:rgba(255,255,255,.55);
+}
+.mjc-download-count{
+  background:rgba(229,241,255,.72);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff,0 5px 13px rgba(28,70,122,.08);
+}
+.identity-card,.about>div{
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(221,235,252,.64));
+}
+footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
+.mjc-spinner{border-radius:0!important}
+@media(max-width:760px){
+  .project:hover{transform:none}
+  .panel{padding:18px}
+  .project,.project.project-row,.project.medical-project{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){.project{transition:none}}
+
 </style>
 </head>
 <body>
