@@ -477,6 +477,37 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
  .project-carousel-controls button{width:34px!important;height:46px!important}
  .projects{scroll-padding-inline:38px}
 }
+
+/* Vista de aplicaciones sin carrusel: cuadrícula normal, el resto del sitio sigue responsive. */
+.projects-carousel{position:static!important}
+.projects{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  flex-wrap:initial!important;
+  overflow:visible!important;
+  scroll-snap-type:none!important;
+  scroll-behavior:auto!important;
+  overscroll-behavior:auto!important;
+  scrollbar-width:none!important;
+  gap:18px!important;
+  padding:5px 3px!important;
+}
+.projects>.project,
+.projects>.project.medical-project,
+.projects>.project.project-row{
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  flex:initial!important;
+  scroll-snap-align:none!important;
+  scroll-snap-stop:normal!important;
+  grid-column:auto!important;
+}
+.project-carousel-controls{display:none!important}
+@media(max-width:650px){
+  .projects{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+}
+
 </style>
 
 </head>
