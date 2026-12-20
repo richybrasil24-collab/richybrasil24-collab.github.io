@@ -511,26 +511,27 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
 </style>
 
 <style id="hanging-logo-frame-adjustment">
-/* Guayas extendidas hasta la altura del lema; marco metálico mayor e imagen centrada. */
+/* Marco ampliado, logo más visible y guayas más largas hasta la línea del lema. */
 .hanging-logo{
   width:166px!important;
-  height:100%!important;
+  height:calc(100% + 28px)!important;
   bottom:0!important;
 }
 .hanging-logo .wire{
-  height:calc(100% - 36px - 144px)!important;
+  height:calc(100% - 30px - 154px)!important;
 }
 .hanging-logo .wire-left{left:32px!important}
 .hanging-logo .wire-right{right:32px!important}
 .hanging-logo .hanging-plaque{
   top:auto!important;
-  bottom:36px!important;
+  bottom:30px!important;
   left:0!important;
   width:166px!important;
-  height:144px!important;
-  padding:10px!important;
+  height:154px!important;
+  padding:3px!important;
+  box-sizing:border-box!important;
   background:#c9cdd2!important;
-  border:2px solid #858b94!important;
+  border:4px solid #858b94!important;
   outline:1px solid #737b85!important;
   box-shadow:0 7px 15px rgba(0,0,0,.24),inset 0 1px 2px rgba(255,255,255,.85)!important;
   -webkit-backdrop-filter:none!important;
@@ -540,22 +541,23 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
 }
 .hanging-logo .hanging-plaque img{
   display:block!important;
-  width:86%!important;
-  height:86%!important;
+  width:96%!important;
+  height:96%!important;
   object-fit:contain!important;
   object-position:center center!important;
   margin:auto!important;
 }
 @media(max-width:760px){
-  .hanging-logo{left:8px!important;width:104px!important;height:100%!important}
-  .hanging-logo .wire{height:calc(100% - 22px - 100px)!important}
-  .hanging-logo .wire-left{left:19px!important}
-  .hanging-logo .wire-right{right:19px!important}
+  .hanging-logo{left:8px!important;width:112px!important;height:calc(100% + 20px)!important}
+  .hanging-logo .wire{height:calc(100% - 22px - 108px)!important}
+  .hanging-logo .wire-left{left:21px!important}
+  .hanging-logo .wire-right{right:21px!important}
   .hanging-logo .hanging-plaque{
     bottom:22px!important;
-    width:104px!important;
-    height:100px!important;
-    padding:7px!important;
+    width:112px!important;
+    height:108px!important;
+    padding:2px!important;
+    border-width:4px!important;
   }
 }
 </style>
