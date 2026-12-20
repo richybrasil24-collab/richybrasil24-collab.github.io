@@ -478,34 +478,56 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
  .projects{scroll-padding-inline:38px}
 }
 
-/* Vista de aplicaciones sin carrusel: cuadrícula normal, el resto del sitio sigue responsive. */
-.projects-carousel{position:static!important}
+/* Carrusel restaurado y diseño responsive para móvil, tablet y escritorio. */
+.projects-carousel{position:relative!important;min-width:0!important}
 .projects{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  flex-wrap:initial!important;
-  overflow:visible!important;
-  scroll-snap-type:none!important;
-  scroll-behavior:auto!important;
-  overscroll-behavior:auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;
+  scroll-behavior:smooth!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;
   scrollbar-width:none!important;
   gap:18px!important;
-  padding:5px 3px!important;
+  padding:8px 48px 16px!important;
 }
+.projects::-webkit-scrollbar{display:none!important}
 .projects>.project,
 .projects>.project.medical-project,
 .projects>.project.project-row{
-  width:auto!important;
+  display:flex!important;
+  flex:0 0 clamp(250px,30%,340px)!important;
+  width:clamp(250px,30%,340px)!important;
   min-width:0!important;
-  max-width:none!important;
-  flex:initial!important;
-  scroll-snap-align:none!important;
-  scroll-snap-stop:normal!important;
+  max-width:340px!important;
+  scroll-snap-align:start!important;
+  scroll-snap-stop:always!important;
   grid-column:auto!important;
 }
-.project-carousel-controls{display:none!important}
-@media(max-width:650px){
-  .projects{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.project-carousel-controls{display:flex!important}
+@media(max-width:760px){
+  .projects{gap:13px!important;padding:7px 38px 13px!important}
+  .projects>.project,
+  .projects>.project.medical-project,
+  .projects>.project.project-row{
+    flex-basis:78vw!important;
+    width:78vw!important;
+    max-width:330px!important;
+  }
+}
+@media(max-width:390px){
+  .projects{gap:11px!important;padding-left:34px!important;padding-right:34px!important}
+  .projects>.project,
+  .projects>.project.medical-project,
+  .projects>.project.project-row{
+    flex-basis:82vw!important;
+    width:82vw!important;
+  }
 }
 
 </style>
