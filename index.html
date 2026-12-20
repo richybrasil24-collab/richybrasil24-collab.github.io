@@ -568,8 +568,11 @@ input,select,textarea,.hanging-logo,.hanging-logo img{
 <style id="cover-text-menu-clearance">
 /* Reserva espacio para el botón hamburguesa y evita que tape el lema. */
 @media(max-width:760px){
-  .cover-copy{right:76px!important;max-width:none!important}
+  /* Recupera la posición anterior del texto y mantiene el menú más arriba. */
+  .cover-copy{left:142px!important;right:12px!important;bottom:22px!important;max-width:none!important}
   .cover nav{right:12px!important;top:4px!important}
+  .menu-toggle{width:44px!important;height:42px!important;gap:4px!important}
+  .menu-toggle span{width:18px!important}
 }
 </style>
 
