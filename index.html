@@ -1002,6 +1002,58 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenuOpen(
 })();
 </script>
 
+<script id="projects-carousel-autoplay">
+/* Avance automático hacia la izquierda; se detiene mientras la persona interactúa. */
+(function(){
+  const rail=document.querySelector('.projects');
+  if(!rail)return;
+  let timer=null;
+  let resumeTimer=null;
+  const delay=3800;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(){
+    const cards=rail.querySelectorAll(':scope > .project');
+    if(!cards.length)return;
+    const gap=parseFloat(getComputedStyle(rail).gap)||0;
+    const distance=cards[0].getBoundingClientRect().width+gap;
+    const end=rail.scrollWidth-rail.clientWidth;
+    if(end<=3)return;
+    if(rail.scrollLeft>=end-8){
+      rail.scrollTo({left:0,behavior:'smooth'});
+    }else{
+      rail.scrollBy({left:distance,behavior:'smooth'});
+    }
+  }
+  function stop(){
+    if(timer){clearInterval(timer);timer=null;}
+    if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}
+  }
+  function start(){
+    stop();
+    if(document.hidden||reducedMotion)return;
+    timer=setInterval(step,delay);
+  }
+  function pauseAndResume(){
+    stop();
+    if(!document.hidden&&!reducedMotion){
+      resumeTimer=setTimeout(start,6500);
+    }
+  }
+  rail.addEventListener('mouseenter',stop);
+  rail.addEventListener('mouseleave',start);
+  rail.addEventListener('touchstart',stop,{passive:true});
+  rail.addEventListener('touchend',pauseAndResume,{passive:true});
+  rail.addEventListener('pointerdown',stop);
+  rail.addEventListener('pointerup',pauseAndResume);
+  rail.addEventListener('focusin',stop);
+  rail.addEventListener('focusout',pauseAndResume);
+  rail.addEventListener('wheel',pauseAndResume,{passive:true});
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  window.addEventListener('resize',start);
+  start();
+})();
+</script>
+
 <style id="site-typography-refinement">
 /* Tipografía general un 10 % más compacta, sin reducir los elementos ni el espacio de diseño. */
 html{font-size:90%}
