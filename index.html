@@ -365,13 +365,90 @@ footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
   }
 }
 
+
+/* Corrección: un solo logo en cabecera y tarjetas verticales en el carrusel. */
+.profile-head{gap:0!important}
+.profile-details{padding-left:0!important}
+.projects>.project,
+.projects>.project.medical-project,
+.projects>.project.project-row{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  min-width:0!important;
+  height:auto!important;
+}
+.project .medical-logo,
+.project.medical-project .medical-logo,
+.project.project-row .symbol{
+  display:flex!important;
+  flex:0 0 180px!important;
+  width:100%!important;
+  height:180px!important;
+  min-height:180px!important;
+  max-height:180px!important;
+  margin:0 0 16px!important;
+  padding:12px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+.project .medical-logo img,
+.project.medical-project .medical-logo img,
+.project.project-row .symbol img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.project .project-info{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  clear:both!important;
+}
+.project .project-info h3{margin:0 0 9px!important}
+.project .project-info p{margin:0 0 13px!important}
+@media(max-width:760px){
+  .profile-head{gap:0!important}
+  .project .medical-logo,
+  .project.medical-project .medical-logo,
+  .project.project-row .symbol{
+    flex-basis:155px!important;
+    height:155px!important;
+    min-height:155px!important;
+    max-height:155px!important;
+    margin-bottom:14px!important;
+    padding:10px!important;
+  }
+}
+@media(max-width:390px){
+  .project .medical-logo,
+  .project.medical-project .medical-logo,
+  .project.project-row .symbol{
+    flex-basis:140px!important;
+    height:140px!important;
+    min-height:140px!important;
+    max-height:140px!important;
+  }
+}
+
 </style>
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
 <span class="wire wire-left" aria-hidden="true"></span><span class="wire wire-right" aria-hidden="true"></span>
 <div class="hanging-plaque"><img src="Logooficialweb.png" alt="RichApps"></div>
-</div><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-logo"><img src="Logooficialweb.png" alt="Logotipo oficial de Rich Rey Studios Independiente"></div><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
+</div><nav><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><div class="menu-panel" id="mainMenu"><a href="#objetivos">Objetivos</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="privacy.html">Privacidad</a></div></div></nav><div class="cover-copy"><div class="cover-kicker">Estudio independiente de tecnología</div><strong>Ideas que conectan<br>con la vida diaria.</strong><span>Aplicaciones · Tecnología · Innovación</span></div></div><section class="profile-head"><div class="profile-details"><h1>Rich Rey Studios Independiente</h1><p>Desarrollo de aplicaciones, soluciones digitales y experiencias móviles útiles, accesibles y originales.</p><span class="profile-tag">Estudio independiente de tecnología</span></div></section><section class="hero"><div class="eyebrow">Bienvenido a nuestro espacio digital</div><h1>Creando soluciones para el día a día.</h1><p>Conoce nuestros proyectos y descubre las ideas que estamos convirtiendo en productos digitales.</p></section></header>
 <main><section class="panel" id="proyectos"><h2 class="section-title">Nuestros proyectos</h2><p class="intro">Conoce las soluciones que estamos construyendo en Rich Rey Studios Independiente.</p>
 <div class="projects">
 <div class="project medical-project"><div class="medical-logo"><img src="medical_hora_icon_512.png" alt="Logo de Medical Hora"></div><div class="project-info"><h3>Medical Hora</h3><p>Una herramienta para organizar horarios de medicamentos, tratamientos y recordatorios de cuidado personal.</p><span class="status">En desarrollo</span></div></div>
