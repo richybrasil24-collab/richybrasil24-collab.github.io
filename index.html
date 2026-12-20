@@ -665,6 +665,32 @@ img,svg,video,iframe{max-width:100%}
 }
 </style>
 
+
+<style id="full-page-horizontal-lock">
+/* La página completa queda fija al ancho de la ventana; solo el carrusel se desplaza internamente. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:clip!important;
+}
+body{position:relative}
+header,main,footer,section,article,nav,aside{
+  max-width:100%;
+  min-width:0;
+}
+img,svg,video,canvas,iframe{
+  max-width:100%;
+}
+.projects-carousel,.projects{
+  max-width:100%;
+  min-width:0;
+}
+@supports not (overflow:clip){
+  html,body{overflow-x:hidden!important}
+}
+</style>
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
