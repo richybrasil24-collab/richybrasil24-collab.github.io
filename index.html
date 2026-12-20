@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="Logooficialweb.png">
 <meta name="description" content="Rich Rey Studios Independiente crea aplicaciones Android, soluciones digitales y juegos móviles.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://api.counterapi.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://api.counterapi.dev https://counterapi.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 <title>Rich Rey Studios Independiente — Ideas digitales para la vida diaria</title>
 <style>
 :root{color-scheme:light;--navy:#10264a;--blue:#2563eb;--cyan:#53c7e8;--ink:#182b45;--muted:#66758b;--bg:#f3f7fc;--line:#e2eaf4}
@@ -35,24 +35,36 @@ main{max-width:1100px;margin:-35px auto 0;padding:0 22px 70px}.panel{background:
 document.addEventListener('DOMContentLoaded', async function(){
   const downloadOutput = document.getElementById('mjc-download-count');
   const downloadLink = document.querySelector('.mjc-download');
-  try {
-    if (typeof Counter === 'undefined') throw new Error('CounterAPI no está disponible');
-    const downloadCounter = new Counter({ workspace: 'rich-rey-studios', timeout: 10000 });
-    const currentDownloads = await downloadCounter.get('descargas-mi-jornal-control');
-    const currentValue = Number(currentDownloads && currentDownloads.data && currentDownloads.data.up_count);
-    downloadOutput.textContent = Number.isFinite(currentValue) ? currentValue.toLocaleString('es') : 'No disponible';
-    downloadLink.addEventListener('click', async function(){
-      try {
-        const result = await downloadCounter.up('descargas-mi-jornal-control');
-        const total = Number(result && result.data && result.data.up_count);
-        if (Number.isFinite(total)) downloadOutput.textContent = total.toLocaleString('es');
-      } catch (error) {
-        console.error('No se pudo registrar el clic de descarga:', error);
-      }
+  const downloadCounterUrl = 'https://counterapi.com/api/richrey-studios/download/mi-jornal-control';
+
+  async function refreshDownloadCount() {
+    try {
+      const response = await fetch(downloadCounterUrl + '?readOnly=true', { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const result = await response.json();
+      const total = Number(result && result.value);
+      if (!Number.isFinite(total)) throw new Error('Respuesta de contador inválida');
+      downloadOutput.textContent = total.toLocaleString('es');
+    } catch (error) {
+      console.error('No se pudo consultar el contador de descargas:', error);
+      downloadOutput.textContent = 'No disponible';
+    }
+  }
+
+  refreshDownloadCount();
+  if (downloadLink) {
+    downloadLink.addEventListener('click', function() {
+      fetch(downloadCounterUrl, { cache: 'no-store', keepalive: true })
+        .then(response => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(result => {
+          const total = Number(result && result.value);
+          if (Number.isFinite(total)) downloadOutput.textContent = total.toLocaleString('es');
+        })
+        .catch(error => console.error('No se pudo registrar el clic de descarga:', error));
     });
-  } catch (error) {
-    console.error('Error del contador de descargas:', error);
-    downloadOutput.textContent = 'No disponible';
   }
 
   const output = document.getElementById('total-visits');
