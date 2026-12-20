@@ -265,6 +265,47 @@ footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
   .hanging-logo{animation:none;transform:none}
 }
 
+
+/* Carrusel horizontal de aplicaciones: conserva todas las tarjetas y sus funciones. */
+.projects{
+  display:flex!important;flex-wrap:nowrap!important;gap:18px!important;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#7ea6d8 rgba(215,230,248,.55);
+  padding:5px 3px 17px;
+  -webkit-overflow-scrolling:touch;
+}
+.projects>.project,
+.projects>.project.medical-project,
+.projects>.project.project-row{
+  flex:0 0 calc(50% - 9px)!important;
+  width:calc(50% - 9px)!important;min-width:0;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  grid-column:auto!important;
+}
+.project-carousel-controls{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:8px auto 3px;
+}
+.project-carousel-controls button{
+  width:44px;height:44px;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(218,234,253,.75));
+  color:#174f96;font-size:1.35rem;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 15px rgba(24,65,119,.13),inset 0 1px 0 #fff;
+}
+.project-carousel-controls button:focus-visible{outline:2px solid #1769e0;outline-offset:3px}
+.project-carousel-controls button:disabled{opacity:.35;cursor:not-allowed}
+.project-carousel-hint{font-size:.8rem;color:#63758e;font-weight:700;letter-spacing:.2px}
+@media(max-width:760px){
+  .projects{gap:12px!important;padding-bottom:14px}
+  .projects>.project,.projects>.project.medical-project,.projects>.project.project-row{
+    flex-basis:82%!important;width:82%!important;
+  }
+  .project-carousel-controls{gap:12px}
+  .project-carousel-controls button{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.projects{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -278,6 +319,11 @@ footer{box-shadow:0 -10px 28px rgba(7,29,62,.12)}
 <div class="project project-row mjc-project"><div class="symbol project-logo"><img src="Mi%20jolnal%20control.png" alt="Logo de Mi Jornal Control"></div><div class="project-info"><h3>Mi Jornal Control</h3><p>Organiza tus jornadas de trabajo, horarios, horas, pagos y movimientos en un solo lugar. Lleva el control de tu trabajo desde tu teléfono Android.</p><div class="mjc-actions"><a id="mjc-download-button" class="mjc-download" href="https://github.com/richybrasil24-collab/mi-jornal-control/releases/latest/download/Mi-Jornal-Control.apk" target="_blank" rel="noopener">⬇ Descargar APK</a><span class="mjc-play" aria-label="Muy pronto en Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.2 2.4 14.1 12 3.2 21.6c-.3-.3-.5-.8-.5-1.4V3.8c0-.6.2-1.1.5-1.4Z"/><path fill="#4285F4" d="m3.2 2.4 13.1 7.3-2.2 2.3L3.2 2.4Z"/><path fill="#FBBC04" d="m3.2 21.6 13.1-7.3-2.2-2.3-10.9 9.6Z"/><path fill="#EA4335" d="m14.1 12 2.2-2.3 4.1 2.3c.8.5.8 1.5 0 2l-4.1 2.3-2.2-2.3Z"/></svg> Muy pronto en Google Play</span></div><small class="mjc-note">Versión 1.28 · Descarga directa desde nuestra página oficial. Google Play estará disponible próximamente.</small><div class="mjc-download-count" aria-live="polite">Descargas iniciadas desde esta página: <span id="mjc-download-total" class="mjc-loading" role="status" aria-live="polite"><span class="mjc-spinner" aria-hidden="true"></span><span>Consultando descargas oficiales...</span></span></div></div></div>
 <div class="project project-row"><div class="symbol project-logo"><img src="Richmusic%20reproductor.jpg" alt="Logo de RichMusic"></div><div class="project-info"><h3>RichMusic</h3><p>Un reproductor multimedia enfocado en ofrecer una experiencia práctica para disfrutar contenido local.</p><span class="status">En desarrollo</span></div></div>
 <div class="project project-row"><div class="symbol project-logo"><img src="Richfree%20aventura.jpg" alt="Logo de Rich Free Aventura"></div><div class="project-info"><h3>Rich Free Aventura</h3><p>Una experiencia de aventura móvil que estamos creando con identidad y estilo propios.</p><span class="status">En desarrollo</span></div></div>
+</div>
+<div class="project-carousel-controls" aria-label="Controles para explorar aplicaciones">
+<button type="button" id="projectCarouselPrev" aria-label="Ver aplicaciones anteriores">‹</button>
+<span class="project-carousel-hint">Desliza para descubrir más aplicaciones</span>
+<button type="button" id="projectCarouselNext" aria-label="Ver más aplicaciones">›</button>
 </div>
 <section class="identity" aria-label="Identidad de la organización"><h2 class="section-title">Quiénes somos y hacia dónde vamos</h2><p class="intro">La base que guía cada producto de Rich Rey Studios Independiente.</p><div class="identity-grid"><div class="identity-card" id="objetivos"><h3>Objetivos</h3><p>Crear aplicaciones, herramientas y experiencias digitales útiles, accesibles y confiables; convertir ideas en productos que resuelvan necesidades reales y mejorarlos continuamente.</p></div><div class="identity-card" id="mision"><h3>Misión</h3><p>Desarrollar tecnología práctica y cercana a las personas, con diseños claros, funcionamiento cuidado y soluciones que faciliten tareas de la vida diaria.</p></div><div class="identity-card" id="vision"><h3>Visión</h3><p>Consolidarnos como un estudio independiente reconocido por crear productos digitales originales, útiles y disponibles para personas de distintos lugares e idiomas.</p></div></div></section><div class="about" id="nosotros"><div><h2>Sobre Rich Rey Studios Independiente</h2><p>Somos un estudio independiente enfocado en crear productos digitales útiles y experiencias móviles. Cada proyecto se desarrolla con atención a la facilidad de uso, la claridad y la mejora continua.</p></div></div>
 </section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px"><span id="total-visits" aria-live="polite">Cargando...</span></div></div>
@@ -356,4 +402,31 @@ menuToggle.addEventListener('click',()=>{const open=mainMenu.classList.toggle('o
 mainMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}));
 document.addEventListener('click',event=>{if(!event.target.closest('.menu-wrap')){mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){mainMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú')}});
-</script></body></html>
+</script>
+
+<script>
+(function(){
+  const rail=document.querySelector('.projects');
+  const prev=document.getElementById('projectCarouselPrev');
+  const next=document.getElementById('projectCarouselNext');
+  if(!rail||!prev||!next)return;
+  function update(){
+    const end=rail.scrollWidth-rail.clientWidth;
+    prev.disabled=rail.scrollLeft<=3;
+    next.disabled=rail.scrollLeft>=end-3;
+  }
+  function move(direction){
+    const card=rail.querySelector('.project');
+    if(!card)return;
+    const gap=parseFloat(getComputedStyle(rail).gap)||0;
+    rail.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:'smooth'});
+  }
+  prev.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  rail.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  if('ResizeObserver' in window)new ResizeObserver(update).observe(rail);
+  update();
+})();
+</script>
+</body></html>
