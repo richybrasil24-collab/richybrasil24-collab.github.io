@@ -860,6 +860,36 @@ img,svg,video,canvas,iframe{
   .hanging-logo{animation:none!important;transform:none!important}
 }
 </style>
+
+<style id="app-store-showcase">
+.project{cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.project:hover{transform:translateY(-3px);box-shadow:0 14px 30px #10264a20}
+.project:focus-visible{outline:3px solid #53c7e8;outline-offset:4px}
+#app-store-detail[hidden]{display:none!important}
+#app-store-detail{position:fixed;inset:0;z-index:2147483600;background:#f3f7fc;overflow-y:auto;overscroll-behavior:contain;color:#182b45}
+.store-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:13px max(18px,calc((100vw - 1050px)/2));background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid #e2eaf4}
+.store-back{border:0;border-radius:14px;background:#eaf1fb;color:#17345a;font-size:1.5rem;width:44px;height:44px;cursor:pointer}
+.store-brand{font-weight:800;color:#17345a}.store-content{max-width:1050px;margin:auto;padding:28px 22px 64px}
+.store-app-head{display:flex;align-items:center;gap:24px;padding:25px;background:white;border:1px solid #e2eaf4;border-radius:24px;box-shadow:0 12px 34px #10264a0d}
+.store-app-icon{width:116px;height:116px;object-fit:contain;border-radius:23px;background:#f1f5fb;padding:8px;flex:none}
+.store-app-title{margin:0;color:#10264a;font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.2}
+.store-app-subtitle{color:#66758b;margin:7px 0 12px}
+.store-status{display:inline-flex;padding:5px 11px;border-radius:999px;background:#e8f5ff;color:#14558a;font-size:.82rem;font-weight:750}
+.store-action{display:inline-flex;align-items:center;justify-content:center;margin-top:15px;padding:12px 20px;border-radius:13px;background:#2563eb;color:white;text-decoration:none;font-weight:800}
+.store-action.disabled{background:#e8edf5;color:#66758b;pointer-events:none}
+.store-section{margin-top:28px}.store-section h2{font-size:1.25rem;color:#10264a;margin:0 0 12px}
+.store-description{color:#52647b;margin:0;line-height:1.75}
+.store-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.store-feature{background:white;border:1px solid #e2eaf4;border-radius:17px;padding:17px}
+.store-feature strong{display:block;color:#17345a;margin-bottom:5px}.store-feature p{margin:0;color:#66758b;font-size:.94rem}
+.store-gallery{display:flex;gap:14px;overflow-x:auto;padding:3px 2px 12px}
+.store-gallery-card{min-width:min(260px,75vw);min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px dashed #b8c8dc;border-radius:18px;background:linear-gradient(145deg,#fff,#edf4fc);color:#66758b}
+.store-gallery-card b{color:#17345a;margin:8px 0 3px}
+.store-note{font-size:.88rem;color:#718096;margin-top:10px}
+@media(max-width:600px){.store-content{padding:18px 14px 45px}.store-app-head{align-items:flex-start;gap:15px;padding:17px;border-radius:19px}.store-app-icon{width:82px;height:82px;border-radius:17px}.store-feature-grid{grid-template-columns:1fr}.store-topbar{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.project{transition:none}}
+</style>
+
 </head>
 <body>
 <header><div class="cover"><div class="hanging-logo" id="hangingLogo" aria-label="Logotipo de RichApps suspendido por dos guayas">
@@ -881,6 +911,15 @@ img,svg,video,canvas,iframe{
 <button type="button" id="projectCarouselNext" aria-label="Ver aplicaciones siguientes">›</button>
 </div>
 </div>
+
+<div id="app-store-detail" hidden aria-live="polite">
+  <div class="store-topbar">
+    <button class="store-back" id="storeBack" type="button" aria-label="Volver al catálogo">‹</button>
+    <span class="store-brand">Rich Rey Studios · Aplicaciones</span>
+  </div>
+  <div class="store-content" id="storeDetailContent"></div>
+</div>
+
 <section class="identity" aria-label="Identidad de la organización"><h2 class="section-title">Quiénes somos y hacia dónde vamos</h2><p class="intro">La base que guía cada producto de Rich Rey Studios Independiente.</p><div class="identity-grid"><div class="identity-card" id="objetivos"><h3>Objetivos</h3><p>Crear aplicaciones, herramientas y experiencias digitales útiles, accesibles y confiables; convertir ideas en productos que resuelvan necesidades reales y mejorarlos continuamente.</p></div><div class="identity-card" id="mision"><h3>Misión</h3><p>Desarrollar tecnología práctica y cercana a las personas, con diseños claros, funcionamiento cuidado y soluciones que faciliten tareas de la vida diaria.</p></div><div class="identity-card" id="vision"><h3>Visión</h3><p>Consolidarnos como un estudio independiente reconocido por crear productos digitales originales, útiles y disponibles para personas de distintos lugares e idiomas.</p></div></div></section><div class="about" id="nosotros"><div><h2>Sobre Rich Rey Studios Independiente</h2><p>Somos un estudio independiente enfocado en crear productos digitales útiles y experiencias móviles. Cada proyecto se desarrolla con atención a la facilidad de uso, la claridad y la mejora continua.</p></div></div>
 </section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px"><span id="total-visits" aria-live="polite">Cargando...</span></div></div>
 <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js" defer></script>
@@ -1068,6 +1107,38 @@ html{font-size:90%}
 .hero h1{font-size:clamp(1.71rem,3.6vw,2.52rem)!important}
 .profile-details h1{font-size:clamp(1.26rem,2.7vw,1.8rem)!important}
 </style>
+
+
+<script id="app-store-showcase-script">
+(function(){
+ const entries=[
+  {name:"Medical Hora",logo:"medical_hora_icon_512.png",status:"En desarrollo",subtitle:"Organización de medicamentos y recordatorios de cuidado.",description:"Medical Hora está pensado para ayudar a organizar medicamentos, tratamientos y recordatorios. La ficha presenta las funciones previstas y en desarrollo; la disponibilidad puede variar según la versión publicada.",features:[["Programación de medicamentos","Registrar el nombre, el intervalo entre dosis y la duración del tratamiento."],["Alarmas y horarios","Organización automática de los horarios a partir de los datos del tratamiento."],["Seguimiento familiar","Concepto de seguimiento para que familiares puedan revisar confirmaciones y enviar recordatorios."],["Historial","Consulta de registros y seguimiento de tratamientos."]],tools:[["Agenda de tomas","Vista organizada de las próximas dosis."],["Confirmación de toma","Registro de confirmación de cada dosis."],["Perfiles familiares","Organización de perfiles y seguimiento familiar."]],download:null},
+  {name:"Mi Jornal Control",logo:"Mi%20jolnal%20control.png",status:"Disponible para descarga",subtitle:"Control de jornadas, horas trabajadas y pagos.",description:"Una herramienta para llevar el control del trabajo desde el teléfono: registra jornadas, consulta movimientos y organiza pagos y saldos.",features:[["Registro de jornadas","Anota los días trabajados y los detalles de cada jornada."],["Control de horas","Organiza horarios y tiempo trabajado."],["Pagos y adelantos","Registra pagos recibidos y adelantos."],["Resumen e historial","Consulta movimientos y el estado de tus cuentas."]],tools:[["Calendario de trabajo","Consulta y organiza las jornadas registradas."],["Registro de pagos","Mantén un historial de los importes recibidos."],["Resumen de saldo","Visualiza el balance de tus movimientos."],["Calculadora","Realiza cálculos rápidos desde la aplicación."]],download:"https://github.com/richybrasil24-collab/mi-jornal-control/releases/latest/download/Mi-Jornal-Control.apk"},
+  {name:"RichMusic",logo:"Richmusic%20reproductor.jpg",status:"En desarrollo",subtitle:"Reproductor multimedia para disfrutar tu contenido local.",description:"RichMusic es un proyecto de reproductor multimedia enfocado en una experiencia moderna y práctica para organizar y disfrutar música y vídeos almacenados en el dispositivo.",features:[["Biblioteca local","Acceso organizado al contenido multimedia del dispositivo."],["Reproducción","Controles para escuchar música y reproducir vídeos."],["Experiencia moderna","Interfaz en desarrollo con navegación sencilla."]],tools:[["Biblioteca","Exploración del contenido local."],["Controles de reproducción","Acciones básicas para manejar la reproducción."],["Navegación","Acceso a las secciones del reproductor."]],download:null},
+  {name:"Rich Free Aventura",logo:"Richfree%20aventura.jpg",status:"En desarrollo",subtitle:"Una aventura móvil con mundos, personajes y recompensas.",description:"Rich Free Aventura es un concepto de juego móvil de aventura con un universo propio, personajes, exploración y elementos desbloqueables.",features:[["Reino y mundos","Explora un mundo central y descubre nuevos escenarios."],["Personajes y accesorios","Personaliza la experiencia con elementos desbloqueables."],["Retos y recompensas","Avanza en la aventura y consigue recompensas dentro del juego."],["Compañeros","Sistema proyectado de compañeros que acompañan al personaje."]],tools:[["Portal de mundos","Acceso a diferentes escenarios de aventura."],["Personalización","Gestión de accesorios y apariencia."],["Progreso","Seguimiento de niveles y recompensas."]],download:null}
+ ];
+ const detail=document.getElementById("app-store-detail");
+ const content=document.getElementById("storeDetailContent");
+ const cards=[...document.querySelectorAll(".projects .project")];
+ cards.forEach((card,i)=>{card.setAttribute("tabindex","0");card.setAttribute("role","button");card.setAttribute("aria-label","Ver información de "+(entries[i]?.name||"la aplicación"));});
+ function openEntry(i){
+  const app=entries[i]; if(!app)return;
+  const features=app.features.map(x=>'<article class="store-feature"><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join("");
+  const tools=app.tools.map(x=>'<article class="store-feature"><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join("");
+  const action=app.download?'<a class="store-action" href="'+app.download+'" target="_blank" rel="noopener">⬇ Descargar APK</a>':'<span class="store-action disabled">Próximamente</span>';
+  content.innerHTML='<section class="store-app-head"><img class="store-app-icon" src="'+app.logo+'" alt="Logotipo de '+app.name+'"><div><h1 class="store-app-title">'+app.name+'</h1><p class="store-app-subtitle">'+app.subtitle+'</p><span class="store-status">'+app.status+'</span><div>'+action+'</div></div></section>'+
+   '<section class="store-section"><h2>Acerca de esta aplicación</h2><p class="store-description">'+app.description+'</p></section>'+
+   '<section class="store-section"><h2>Funciones principales</h2><div class="store-feature-grid">'+features+'</div></section>'+
+   '<section class="store-section"><h2>Herramientas</h2><div class="store-feature-grid">'+tools+'</div></section>'+
+   '<section class="store-section"><h2>Imágenes de la aplicación</h2><div class="store-gallery"><div class="store-gallery-card"><span>▧</span><b>Capturas de pantalla</b><span>Próximamente añadiremos imágenes reales de la aplicación.</span></div><div class="store-gallery-card"><span>▶</span><b>Demostración</b><span>La demostración visual estará disponible cuando tengamos las capturas preparadas.</span></div></div><p class="store-note">Las funciones descritas pueden estar en desarrollo y se actualizarán conforme se publiquen nuevas versiones.</p></section>';
+  detail.hidden=false;document.body.style.overflow="hidden";document.getElementById("storeBack").focus();history.replaceState(null,"",location.pathname+location.search+"#app-"+(i+1));
+ }
+ function closeEntry(){detail.hidden=true;document.body.style.overflow="";history.replaceState(null,"",location.pathname+location.search+"#proyectos");}
+ cards.forEach((card,i)=>{card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;openEntry(i);});card.addEventListener("keydown",e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openEntry(i);}});});
+ document.getElementById("storeBack").addEventListener("click",closeEntry);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!detail.hidden)closeEntry();});
+})();
+</script>
 
 </body></html>
 
