@@ -1116,6 +1116,25 @@ html{font-size:90%}
 })();
 </script>
 
+
+<style id="project-card-alignment">
+/* Alineación uniforme de la información y los botones de las tarjetas */
+.project-info{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 6.2em auto 48px auto auto auto;align-content:start}
+.project-info>h3{align-self:start;min-height:1.55em;margin:0 0 8px!important}
+.project-info>p{height:6.2em;min-height:6.2em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-height:1.55!important;margin:0 0 10px!important}
+.project-info>.status{align-self:start;justify-self:start;min-height:29px;display:inline-flex;align-items:center}
+.project-info>.development-progress{height:48px;min-height:48px;margin:8px 0 4px!important;align-self:start}
+.project-info>.mjc-actions{align-self:start;margin:10px 0 7px!important}
+.project-info>.mjc-note{align-self:start}
+.project-info>.mjc-download-count{align-self:start}
+@media(max-width:760px){
+ .project-info{grid-template-rows:auto 5.8em auto 45px auto auto auto}
+ .project-info>p{height:5.8em;min-height:5.8em;line-height:1.45!important;-webkit-line-clamp:5}
+ .project-info>.development-progress{height:45px;min-height:45px;margin:7px 0 3px!important}
+ .project-info>.mjc-actions{margin:8px 0 6px!important}
+}
+</style>
+
 </body></html>
 
 <style id="restore-logo-fall-animation">
