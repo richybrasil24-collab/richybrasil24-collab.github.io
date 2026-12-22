@@ -1118,6 +1118,19 @@ html{font-size:90%}
  ];
  const detail=document.getElementById("app-store-detail");
  const content=document.getElementById("storeDetailContent");
+ // La ficha se saca del carrusel y de cualquier sección contenedora:
+ // pasa a ser una página de nivel raíz, con el scroll normal del documento.
+ document.body.appendChild(detail);
+ const pageStyle=document.createElement("style");
+ pageStyle.id="app-store-independent-page";
+ pageStyle.textContent=`
+  body.store-page{overflow-x:hidden!important;overflow-y:auto!important;height:auto!important;min-height:100%!important}
+  body.store-page>header,body.store-page>main,body.store-page>footer{display:none!important}
+  body.store-page>#app-store-detail{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;contain:none!important}
+  body.store-page>#app-store-detail .store-content{height:auto!important;max-height:none!important;min-height:calc(100vh - 70px)!important;overflow:visible!important}
+  html:has(body.store-page){height:auto!important;overflow-y:auto!important}
+ `;
+ document.head.appendChild(pageStyle);
  const cards=[...document.querySelectorAll(".projects .project")];
  cards.forEach((card,i)=>{card.setAttribute("tabindex","0");card.setAttribute("role","link");card.setAttribute("aria-label","Abrir página de "+(entries[i]?.name||"la aplicación"));});
  const cardsHTML=list=>list.map(x=>'<article class="store-feature"><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join("");
