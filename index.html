@@ -911,13 +911,6 @@ body.store-page main>#proyectos>:not(#app-store-detail){display:none!important}
 </div>
 </div>
 
-<div id="app-store-detail" hidden aria-live="polite">
-  <div class="store-topbar">
-    <button class="store-back" id="storeBack" type="button" aria-label="Volver al catálogo">‹</button>
-    <span class="store-brand">Rich Rey Studios · Aplicaciones</span>
-  </div>
-  <div class="store-content" id="storeDetailContent"></div>
-</div>
 
 <section class="identity" aria-label="Identidad de la organización"><h2 class="section-title">Quiénes somos y hacia dónde vamos</h2><p class="intro">La base que guía cada producto de Rich Rey Studios Independiente.</p><div class="identity-grid"><div class="identity-card" id="objetivos"><h3>Objetivos</h3><p>Crear aplicaciones, herramientas y experiencias digitales útiles, accesibles y confiables; convertir ideas en productos que resuelvan necesidades reales y mejorarlos continuamente.</p></div><div class="identity-card" id="mision"><h3>Misión</h3><p>Desarrollar tecnología práctica y cercana a las personas, con diseños claros, funcionamiento cuidado y soluciones que faciliten tareas de la vida diaria.</p></div><div class="identity-card" id="vision"><h3>Visión</h3><p>Consolidarnos como un estudio independiente reconocido por crear productos digitales originales, útiles y disponibles para personas de distintos lugares e idiomas.</p></div></div></section><div class="about" id="nosotros"><div><h2>Sobre Rich Rey Studios Independiente</h2><p>Somos un estudio independiente enfocado en crear productos digitales útiles y experiencias móviles. Cada proyecto se desarrolla con atención a la facilidad de uso, la claridad y la mejora continua.</p></div></div>
 </section></main><footer><div class="visit-counter-wrap"><span>VISITAS TOTALES DEL SITIO</span><div class="counterapi" style="min-height:44px"><span id="total-visits" aria-live="polite">Cargando...</span></div></div>
@@ -1110,51 +1103,16 @@ html{font-size:90%}
 
 <script id="app-store-showcase-script">
 (function(){
- const entries=[
-  {slug:"medical-hora",name:"Medical Hora",logo:"medical_hora_icon_512.png",status:"En desarrollo",subtitle:"Organización de medicamentos y recordatorios de cuidado.",description:"Medical Hora está pensado para ayudar a organizar medicamentos, tratamientos y recordatorios. La presentación se actualizará conforme se publiquen nuevas versiones.",features:[["Programación de medicamentos","Registrar el nombre, el intervalo entre dosis y la duración del tratamiento."],["Alarmas y horarios","Organización automática de los horarios a partir de los datos del tratamiento."],["Seguimiento familiar","Seguimiento para que familiares puedan revisar confirmaciones y enviar recordatorios."],["Historial","Consulta de registros y seguimiento de tratamientos."]],tools:[["Agenda de tomas","Vista organizada de las próximas dosis."],["Confirmación de toma","Registro de confirmación de cada dosis."],["Perfiles familiares","Organización de perfiles y seguimiento familiar."]],benefits:["Ayuda a mantener los tratamientos organizados.","Facilita el seguimiento de horarios y tomas.","Reúne información útil en un solo lugar."],download:null},
-  {slug:"mi-jornal-control",name:"Mi Jornal Control",logo:"Mi%20jolnal%20control.png",status:"Disponible para descarga",subtitle:"Control de jornadas, horas trabajadas y pagos.",description:"Una herramienta para llevar el control del trabajo desde el teléfono: registra jornadas, consulta movimientos y organiza pagos y saldos.",features:[["Registro de jornadas","Anota los días trabajados y los detalles de cada jornada."],["Control de horas","Organiza horarios y tiempo trabajado."],["Pagos y adelantos","Registra pagos recibidos y adelantos."],["Resumen e historial","Consulta movimientos y el estado de tus cuentas."]],tools:[["Calendario de trabajo","Consulta y organiza las jornadas registradas."],["Registro de pagos","Mantén un historial de los importes recibidos."],["Resumen de saldo","Visualiza el balance de tus movimientos."],["Calculadora","Realiza cálculos rápidos desde la aplicación."]],benefits:["Lleva el registro del trabajo desde el teléfono.","Ayuda a tener los pagos y adelantos organizados.","Permite consultar el historial de movimientos."],download:"https://github.com/richybrasil24-collab/mi-jornal-control/releases/latest/download/Mi-Jornal-Control.apk"},
-  {slug:"richmusic",name:"RichMusic",logo:"Richmusic%20reproductor.jpg",status:"En desarrollo",subtitle:"Reproductor multimedia para disfrutar tu contenido local.",description:"RichMusic es un proyecto de reproductor multimedia enfocado en una experiencia moderna y práctica para organizar y disfrutar música y vídeos almacenados en el dispositivo.",features:[["Biblioteca local","Acceso organizado al contenido multimedia del dispositivo."],["Reproducción","Controles para escuchar música y reproducir vídeos."],["Experiencia moderna","Interfaz en desarrollo con navegación sencilla."]],tools:[["Biblioteca","Exploración del contenido local."],["Controles de reproducción","Acciones básicas para manejar la reproducción."],["Navegación","Acceso a las secciones del reproductor."]],benefits:["Una experiencia enfocada en el contenido del dispositivo.","Acceso práctico a la biblioteca multimedia.","Diseño pensado para una navegación sencilla."],download:null},
-  {slug:"rich-free-aventura",name:"Rich Free Aventura",logo:"Richfree%20aventura.jpg",status:"En desarrollo",subtitle:"Una aventura móvil con mundos, personajes y recompensas.",description:"Rich Free Aventura es un concepto de juego móvil de aventura con un universo propio, personajes, exploración y elementos desbloqueables.",features:[["Reino y mundos","Explora un mundo central y descubre nuevos escenarios."],["Personajes y accesorios","Personaliza la experiencia con elementos desbloqueables."],["Retos y recompensas","Avanza en la aventura y consigue recompensas dentro del juego."],["Compañeros","Sistema proyectado de compañeros que acompañan al personaje."]],tools:[["Portal de mundos","Acceso a diferentes escenarios de aventura."],["Personalización","Gestión de accesorios y apariencia."],["Progreso","Seguimiento de niveles y recompensas."]],benefits:["Un universo de aventura con identidad propia.","Progresión y descubrimiento de nuevos escenarios.","Opciones proyectadas de personalización."],download:null}
- ];
- const detail=document.getElementById("app-store-detail");
- const content=document.getElementById("storeDetailContent");
- // La ficha se saca del carrusel y de cualquier sección contenedora:
- // pasa a ser una página de nivel raíz, con el scroll normal del documento.
- document.body.appendChild(detail);
- const pageStyle=document.createElement("style");
- pageStyle.id="app-store-independent-page";
- pageStyle.textContent=`
-  body.store-page{overflow-x:hidden!important;overflow-y:auto!important;height:auto!important;min-height:100%!important}
-  body.store-page>header,body.store-page>main,body.store-page>footer{display:none!important}
-  body.store-page>#app-store-detail{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;contain:none!important}
-  body.store-page>#app-store-detail .store-content{height:auto!important;max-height:none!important;min-height:calc(100vh - 70px)!important;overflow:visible!important}
-  html:has(body.store-page){height:auto!important;overflow-y:auto!important}
- `;
- document.head.appendChild(pageStyle);
+ const slugs=["medical-hora","mi-jornal-control","richmusic","rich-free-aventura"];
  const cards=[...document.querySelectorAll(".projects .project")];
- cards.forEach((card,i)=>{card.setAttribute("tabindex","0");card.setAttribute("role","link");card.setAttribute("aria-label","Abrir página de "+(entries[i]?.name||"la aplicación"));});
- const cardsHTML=list=>list.map(x=>'<article class="store-feature"><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join("");
- function render(slug){
-  const app=entries.find(x=>x.slug===slug);
-  if(!app){document.body.classList.remove("store-page");detail.hidden=true;return false;}
-  const benefits=app.benefits.map(x=>'<article class="store-feature"><strong>✓ '+x+'</strong></article>').join("");
-  const action=app.download?'<a class="store-action" href="'+app.download+'" target="_blank" rel="noopener">⬇ Descargar APK</a>':'<span class="store-action disabled">Próximamente</span>';
-  content.innerHTML='<section class="store-app-head"><img class="store-app-icon" src="'+app.logo+'" alt="Logotipo de '+app.name+'"><div><h1 class="store-app-title">'+app.name+'</h1><p class="store-app-subtitle">'+app.subtitle+'</p><span class="store-status">'+app.status+'</span><div>'+action+'</div></div></section>'+
-   '<section class="store-section"><h2>Acerca de esta aplicación</h2><p class="store-description">'+app.description+'</p></section>'+
-   '<section class="store-section"><h2>Funciones principales</h2><div class="store-feature-grid">'+cardsHTML(app.features)+'</div></section>'+
-   '<section class="store-section"><h2>Herramientas</h2><div class="store-feature-grid">'+cardsHTML(app.tools)+'</div></section>'+
-   '<section class="store-section"><h2>Ventajas</h2><div class="store-feature-grid">'+benefits+'</div></section>'+
-   '<section class="store-section"><h2>Imágenes de la aplicación</h2><div class="store-gallery"><div class="store-gallery-card"><span>▧</span><b>Capturas de pantalla</b><span>Próximamente añadiremos imágenes reales de la aplicación.</span></div></div><p class="store-note">La información se actualizará conforme se publiquen nuevas versiones.</p></section>';
-  detail.hidden=false;document.body.classList.add("store-page");window.scrollTo(0,0);return true;
- }
- function openEntry(i){const app=entries[i];if(!app)return;history.pushState({app:app.slug},"","#"+app.slug);render(app.slug);}
- function syncRoute(){const slug=location.hash.slice(1);if(entries.some(x=>x.slug===slug)){render(slug);}else{detail.hidden=true;document.body.classList.remove("store-page");if(slug==="proyectos")document.getElementById("proyectos").scrollIntoView();}}
- function closeEntry(){if(entries.some(x=>x.slug===location.hash.slice(1))){history.pushState({},"",location.pathname+location.search+"#proyectos");}syncRoute();}
- cards.forEach((card,i)=>{card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;openEntry(i);});card.addEventListener("keydown",e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openEntry(i);}});});
- document.getElementById("storeBack").addEventListener("click",closeEntry);
- window.addEventListener("popstate",syncRoute);
- window.addEventListener("hashchange",syncRoute);
- syncRoute();
+ cards.forEach((card,i)=>{
+  const url="/apps/"+slugs[i]+"/";
+  card.setAttribute("tabindex","0");
+  card.setAttribute("role","link");
+  card.setAttribute("aria-label","Abrir página de "+(card.querySelector("h3")?.textContent||"la aplicación"));
+  card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;window.location.href=url;});
+  card.addEventListener("keydown",e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();window.location.href=url;}});
+ });
 })();
 </script>
 
