@@ -965,16 +965,28 @@ document.addEventListener('DOMContentLoaded', async function(){
     });
   }
   const output = document.getElementById('total-visits');
+  // El modo administrador se activa una sola vez en este navegador mediante
+  // ?richrey-admin=1. Se guarda localmente y se limpia la URL.
+  const visitParams = new URLSearchParams(window.location.search);
+  if (visitParams.get('richrey-admin') === '1') {
+    try { localStorage.setItem('richrey_ignore_site_visits', '1'); } catch (_) {}
+    history.replaceState(null, '', window.location.pathname + window.location.hash);
+  }
+  let ignoreMyVisits = false;
+  try { ignoreMyVisits = localStorage.getItem('richrey_ignore_site_visits') === '1'; } catch (_) {}
   try {
-    // Cada carga de la página suma una visita. Esta clave es independiente
-    // del contador de descargas de Mi Jornal Control.
-    const response = await fetch(counterBase + '/hit/richybrasil24-collab/rich-rey-studios-site-visits', {
+    // El administrador solo consulta el total; los demás visitantes suman
+    // una visita en cada carga, incluso al actualizar la página.
+    const visitEndpoint = ignoreMyVisits
+      ? '/get/richybrasil24-collab/rich-rey-studios-site-visits'
+      : '/hit/richybrasil24-collab/rich-rey-studios-site-visits';
+    const response = await fetch(counterBase + visitEndpoint, {
       method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true
     });
     if (!response.ok) throw new Error('Contador de visitas HTTP ' + response.status);
     const data = await response.json();
     const total = Number(data.value);
-    if (!Number.isFinite(total) || total < 1) throw new Error('Respuesta de contador de visitas no válida');
+    if (!Number.isFinite(total) || total < 0) throw new Error('Respuesta de contador de visitas no válida');
     output.textContent = total.toLocaleString('es');
   } catch (error) {
     console.error('Error del contador de visitas:', error);
