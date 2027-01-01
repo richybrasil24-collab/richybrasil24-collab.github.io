@@ -14,26 +14,29 @@ main{max-width:860px;margin:32px auto;padding:clamp(22px,5vw,42px);background:#f
 h1,h2{color:var(--navy);line-height:1.25}h1{font-size:clamp(1.8rem,5vw,2.5rem)}h2{font-size:1.15rem;margin-top:28px}
 a{color:var(--blue);overflow-wrap:anywhere}.muted{color:var(--muted)}.brand{font-weight:700;letter-spacing:.08em;color:var(--blue)}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.lang-switch{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 20px}.lang-switch button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:7px 13px;font-weight:700;cursor:pointer}.lang-switch button[aria-pressed=true]{background:var(--navy);color:#fff}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<p><a href="index.html">← Rich Rey Studios</a></p>
+<p><a href="index.html" id="back-link">← Rich Rey Studios</a></p>
 <p class="brand">RICH REY STUDIOS</p>
+<div class="lang-switch" aria-label="Language">
+<button type="button" id="es-button" aria-pressed="true">Español</button>
+<button type="button" id="en-button" aria-pressed="false">English</button>
+</div>
+
+<div id="policy-es" lang="es">
 <h1>Política de privacidad de Rich Rey Calculator</h1>
 <p class="muted">Última actualización: 1 de enero de 2027</p>
-
 <p>Esta política explica cómo Rich Rey Calculator, una aplicación Android desarrollada y publicada por Rich Rey Studios, trata la información cuando utilizas sus funciones. Esta política se aplica a la versión de la aplicación que se distribuye mediante Google Play y a sus actualizaciones, salvo que se publique una versión revisada.</p>
-
 <h2>1. Responsable y contacto</h2>
 <p>Desarrollador: <strong>Rich Rey Studios</strong>.<br>Aplicación: <strong>Rich Rey Calculator</strong>.<br>Contacto de privacidad: <a href="mailto:richybrasil24@gmail.com">richybrasil24@gmail.com</a>.</p>
-
 <h2>2. Cuentas y datos personales</h2>
 <p>La aplicación no ofrece registro, inicio de sesión ni perfiles de usuario. No solicitamos tu nombre, dirección de correo electrónico, número de teléfono, contactos ni ubicación. En la versión actual no integramos SDK propios de publicidad ni herramientas de analítica o seguimiento.</p>
-
 <h2>3. Información almacenada localmente</h2>
 <p>La selección de monedas y criptomonedas que configuras se guarda en el almacenamiento privado de la aplicación en tu dispositivo para conservar tus preferencias. El historial de operaciones se mantiene en memoria durante el uso de la aplicación y no se envía a nuestros servidores. Las operaciones de la calculadora básica y científica se procesan localmente. Rich Rey Studios no recibe ni almacena tus expresiones ni resultados de cálculo.</p>
-
 <h2>4. Conexiones a Internet y proveedores externos</h2>
 <p>La aplicación utiliza el permiso de Internet para consultar cotizaciones públicas cuando utilizas la sección Monedas. Según el activo consultado, las solicitudes pueden dirigirse a los siguientes servicios:</p>
 <ul>
@@ -44,27 +47,84 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
 </ul>
 <p>Las solicitudes contienen los parámetros técnicos necesarios para obtener cotizaciones públicas. No incluyen tu historial, tus resultados de cálculo ni datos de una cuenta personal. Al conectarse, el proveedor recibe automáticamente la dirección IP y puede recibir datos técnicos de conexión o del dispositivo. Las políticas de CoinGecko, DEX Screener y GeckoTerminal describen el tratamiento de datos de uso, direcciones IP y registros técnicos. Esos proveedores pueden utilizarlos para prestar, proteger y analizar sus servicios, de acuerdo con sus propias políticas y plazos de conservación. Rich Rey Calculator no usa la dirección IP para determinar tu ubicación ni para crear perfiles.</p>
 <p>Si eliges abrir un enlace de mercado o de un proveedor, se abrirá el sitio externo correspondiente. Desde ese momento se aplican las condiciones y políticas de privacidad de ese tercero.</p>
-
 <h2>5. Uso y compartición de información</h2>
 <p>Rich Rey Studios no vende datos personales. La conexión directa con los proveedores de cotizaciones sí les revela automáticamente tu dirección IP y datos técnicos de conexión, que ellos tratan conforme a sus propias políticas. La aplicación no envía a esos proveedores tu historial de cálculos, resultados ni la lista de preferencias guardadas. Para más información, consulta las políticas de <a href="https://www.coingecko.com/en/privacy">CoinGecko</a>, <a href="https://docs.dexscreener.com/privacy/privacy-policy">DEX Screener</a> y <a href="https://www.geckoterminal.com/privacy-policy">GeckoTerminal</a>; la información de privacidad de ExchangeRate-API aparece en sus <a href="https://www.exchangerate-api.com/terms">condiciones de uso</a>. Rich Rey Studios no controla las prácticas independientes de esos proveedores.</p>
-
 <h2>6. Conservación y eliminación</h2>
 <p>Rich Rey Studios no mantiene cuentas ni bases de datos de usuarios de esta aplicación. Las preferencias de monedas se conservan en el almacenamiento privado del dispositivo hasta que borres los datos de Rich Rey Calculator desde los ajustes de Android o desinstales la aplicación. El historial de cálculos de esta versión es temporal y se pierde al finalizar la sesión. Los registros técnicos que puedan conservar los proveedores externos se rigen por las políticas de cada proveedor.</p>
 <p>Como la aplicación no crea cuentas, no existe una cuenta que deba eliminarse. Para borrar los datos locales de la aplicación, utiliza la opción de borrar almacenamiento/datos en los ajustes de Android o desinstala la aplicación.</p>
-
 <h2>7. Seguridad</h2>
 <p>Las consultas a los servicios de cotizaciones se realizan mediante conexiones HTTPS. Las preferencias locales se guardan en el almacenamiento privado de la aplicación. Aplicamos medidas razonables para limitar el tratamiento de información a lo necesario para las funciones descritas. Ningún sistema conectado a Internet puede garantizar seguridad absoluta.</p>
-
 <h2>8. Privacidad de menores</h2>
 <p>Rich Rey Calculator es una herramienta general de cálculo y consulta informativa de cotizaciones. No solicita que los usuarios proporcionen datos personales. Si tienes preguntas sobre el uso de la aplicación por menores, puedes contactar al desarrollador mediante el correo indicado en esta política.</p>
-
 <h2>9. Cambios en esta política</h2>
 <p>Podemos actualizar esta política cuando cambien las funciones de la aplicación, los proveedores externos o las prácticas de tratamiento de información. La fecha de última actualización aparecerá al inicio de esta página. Si una actualización modifica de manera importante el tratamiento de datos, revisaremos también la información mostrada dentro de la aplicación y en Google Play.</p>
-
 <h2>10. Contacto y consultas</h2>
 <p>Para consultas, comentarios o solicitudes relacionadas con la privacidad de Rich Rey Calculator, escribe a <a href="mailto:richybrasil24@gmail.com">richybrasil24@gmail.com</a> e indica “Privacidad — Rich Rey Calculator” en el asunto.</p>
+</div>
 
+<div id="policy-en" lang="en" hidden>
+<h1>Rich Rey Calculator Privacy Policy</h1>
+<p class="muted">Last updated: January 1, 2027</p>
+<p>This policy explains how Rich Rey Calculator, an Android application developed and published by Rich Rey Studios, handles information when you use its features. This policy applies to the version distributed through Google Play and its updates, unless a revised version is published.</p>
+<h2>1. Developer and contact</h2>
+<p>Developer: <strong>Rich Rey Studios</strong>.<br>Application: <strong>Rich Rey Calculator</strong>.<br>Privacy contact: <a href="mailto:richybrasil24@gmail.com">richybrasil24@gmail.com</a>.</p>
+<h2>2. Accounts and personal data</h2>
+<p>The app does not provide registration, sign-in, or user profiles. We do not request your name, email address, phone number, contacts, or location. The current version does not integrate our own advertising SDKs, analytics, or tracking tools.</p>
+<h2>3. Information stored locally</h2>
+<p>Your selected currencies and cryptocurrencies are stored in the app's private storage on your device to preserve your preferences. The calculation history is kept in memory while the app is in use and is not sent to our servers. Basic and scientific calculator operations are processed locally. Rich Rey Studios does not receive or store your expressions or calculation results.</p>
+<h2>4. Internet connections and third-party providers</h2>
+<p>The app uses Internet access to retrieve public market quotes when you use the Currencies section. Depending on the asset being queried, requests may be sent to these services:</p>
+<ul>
+<li><strong>ExchangeRate-API</strong> — public exchange-rate data through <a href="https://open.er-api.com/">open.er-api.com</a>.</li>
+<li><strong>CoinGecko</strong> — cryptocurrency prices and asset images through <a href="https://www.coingecko.com/">coingecko.com</a> and its API services.</li>
+<li><strong>DEX Screener</strong> — public market and liquidity-pool information through <a href="https://dexscreener.com/">dexscreener.com</a> and its API.</li>
+<li><strong>GeckoTerminal</strong> — public liquidity-pool and market information through <a href="https://www.geckoterminal.com/">geckoterminal.com</a> and its API.</li>
+</ul>
+<p>Requests contain the technical parameters required to retrieve public quotes. They do not include your history, calculation results, or personal account data. When a connection is made, the provider automatically receives your IP address and may receive technical connection or device data. CoinGecko, DEX Screener, and GeckoTerminal describe in their own policies how they handle usage data, IP addresses, and technical logs. These providers may use such information to provide, secure, and analyze their services, in accordance with their own policies and retention periods. Rich Rey Calculator does not use your IP address to determine your location or create profiles.</p>
+<p>If you choose to open a market or provider link, the relevant external website will open. From that point onward, that third party's terms and privacy policies apply.</p>
+<h2>5. Use and sharing of information</h2>
+<p>Rich Rey Studios does not sell personal data. Direct connections to quote providers automatically disclose your IP address and technical connection data to them, which they handle under their own policies. The app does not send these providers your calculation history, results, or saved preference list. For more information, see the policies of <a href="https://www.coingecko.com/en/privacy">CoinGecko</a>, <a href="https://docs.dexscreener.com/privacy/privacy-policy">DEX Screener</a>, and <a href="https://www.geckoterminal.com/privacy-policy">GeckoTerminal</a>; ExchangeRate-API's privacy information is included in its <a href="https://www.exchangerate-api.com/terms">terms of use</a>. Rich Rey Studios does not control the independent practices of these providers.</p>
+<h2>6. Data retention and deletion</h2>
+<p>Rich Rey Studios does not maintain user accounts or user databases for this app. Currency preferences remain in the app's private storage on your device until you clear Rich Rey Calculator's data in Android settings or uninstall the app. The calculation history in this version is temporary and is lost when the session ends. Any technical logs retained by external providers are governed by each provider's policies.</p>
+<p>Because the app does not create accounts, there is no account to delete. To erase the app's local data, use the clear storage/data option in Android settings or uninstall the app.</p>
+<h2>7. Security</h2>
+<p>Requests to quote services are made over HTTPS connections. Local preferences are stored in the app's private storage. We apply reasonable measures to limit information processing to what is needed for the features described in this policy. No system connected to the Internet can guarantee absolute security.</p>
+<h2>8. Children's privacy</h2>
+<p>Rich Rey Calculator is a general-purpose calculator and informational market-quote tool. It does not ask users to provide personal data. If you have questions about children's use of the app, you can contact the developer using the email address provided in this policy.</p>
+<h2>9. Changes to this policy</h2>
+<p>We may update this policy when app features, external providers, or information-handling practices change. The last-updated date will appear at the top of this page. If an update materially changes how information is handled, we will also review the information shown in the app and on Google Play.</p>
+<h2>10. Contact and inquiries</h2>
+<p>For privacy-related questions, comments, or requests concerning Rich Rey Calculator, email <a href="mailto:richybrasil24@gmail.com">richybrasil24@gmail.com</a> and include “Privacy — Rich Rey Calculator” in the subject line.</p>
+</div>
 <footer>© 2027 Rich Rey Studios. Rich Rey Calculator.</footer>
 </main>
+<script>
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const requested = (params.get("lang") || "").toLowerCase();
+  const browserLanguage = (navigator.language || "es").toLowerCase();
+  function setLanguage(language, updateUrl){
+    const english = language === "en";
+    document.documentElement.lang = english ? "en" : "es";
+    document.getElementById("policy-es").hidden = english;
+    document.getElementById("policy-en").hidden = !english;
+    document.getElementById("es-button").setAttribute("aria-pressed", String(!english));
+    document.getElementById("en-button").setAttribute("aria-pressed", String(english));
+    document.title = english ? "Privacy Policy — Rich Rey Calculator" : "Política de privacidad — Rich Rey Calculator";
+    document.querySelector('meta[name="description"]').content = english
+      ? "Privacy policy for Rich Rey Calculator, an Android app by Rich Rey Studios."
+      : "Política de privacidad de Rich Rey Calculator, aplicación Android de Rich Rey Studios.";
+    if(updateUrl){
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", english ? "en" : "es");
+      window.history.replaceState({}, "", url);
+    }
+  }
+  const initial = requested === "en" || requested === "es" ? requested : (browserLanguage.startsWith("en") ? "en" : "es");
+  setLanguage(initial, false);
+  document.getElementById("es-button").addEventListener("click", () => setLanguage("es", true));
+  document.getElementById("en-button").addEventListener("click", () => setLanguage("en", true));
+})();
+</script>
 </body>
 </html>
